@@ -2,7 +2,7 @@
 
 **Federal-contracting intelligence as tools any AI agent can call — on any platform.**
 
-Mindy exposes live federal procurement data — plus hand-verified rosters you can't get from any public API — as credit-metered tools over the [Model Context Protocol](https://modelcontextprotocol.io). It's an HTTP endpoint: point Claude, Cursor, a backend service, or your own agent at it and it can search open solicitations, size up incumbents, price a bid, extract a compliance matrix, and pull the named contracting officer.
+Mindy exposes live federal procurement data — plus curated contact rosters — as credit-metered tools over the [Model Context Protocol](https://modelcontextprotocol.io). It's an HTTP endpoint: point Claude, Cursor, a backend service, or your own agent at it and it can search open solicitations, size up incumbents, price a bid, extract a compliance matrix, and pull the named contracting officer.
 
 This repo is for **developers building on Mindy** from whatever stack they're on. It teaches the model, documents the tools, and shows the patterns. The server itself is proprietary — this is how you *use* it.
 
@@ -30,7 +30,7 @@ Developers buy infrastructure. Here's the infrastructure:
 - **Live federal & proprietary sources, one interface.** SAM.gov, USASpending, GSA CALC, SEC EDGAR, Grants.gov, a federal contacts directory, a contractor award database — merged, deduped, and DoDAAC-anchored so a sub-agency returns *its* opportunities, not the whole-department firehose.
 - **Determinations, not just rows.** Mindy applies the GovCon reasoning on top of the data — "is this a supportable set-aside," "who's the likely incumbent," "what should you charge" — so you build on conclusions, not raw records.
 - **A machine-readable flag.** Tool responses can carry `_meta.grounded`, which your code can read. → [docs/grounding.md](docs/grounding.md)
-- **A moat you can't rebuild.** The roster tools sit on hand-verified data — SBLO contacts at primes, the OSBP directory by command — assembled by hand, not scraped. They're access-gated (an authenticated subscriber account, to stop bulk extraction). No public API tells you *who to call to team* on a subcontract.
+- **Curated contact rosters.** SBLO contacts at primes and the OSBP directory by command. Names and mailboxes change, and the OSBP tool marks which ones were seen on an official page, and when. Confirm a contact before you rely on it.
 - **Honest billing.** Metered per successful call; a failed call costs **0 credits**. First connect grants **100 free credits**. → [docs/credits.md](docs/credits.md)
 
 ## Connect
@@ -64,9 +64,9 @@ Tools are grouped by what a bidder is trying to do. The current list and prices 
 | **Contacts & Events** | Who to talk to, where to show up | `search_federal_contacts`, `search_federal_events` |
 | **Proposal Pipeline** | Decide → build → de-risk | `evaluate_bid_decision`, `extract_compliance_matrix`, `referee_proposal_compliance` |
 | **Solicitation Documents** | Get the docs out | `get_solicitation_documents` |
-| **Curated Rosters** 🔒 | Hand-verified contact data (access-gated) | `get_sblo_contact`, `lookup_federal_osbp` |
+| **Curated Rosters** | Small-business contacts at primes and agencies | `get_sblo_contact`, `lookup_federal_osbp` |
 
-Tool schemas, the full list, and prices are self-describing over MCP and published live at [getmindy.ai/mcp/tools](https://getmindy.ai/mcp/tools). **Never rely on a tool count or credit price transcribed into a static doc** — read the live catalog. This repo deliberately carries no per-tool prices for that reason.
+Tool names and schemas are self-describing over MCP. Prices are at [getmindy.ai/mcp/tools](https://getmindy.ai/mcp/tools) and in `/api/mcp/catalog`. **Never rely on a tool count or credit price transcribed into a static doc** — read the live catalog. This repo deliberately carries no per-tool prices for that reason.
 
 ## Examples
 

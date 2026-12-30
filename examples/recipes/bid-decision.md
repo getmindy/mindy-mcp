@@ -21,7 +21,7 @@ A capable agent calls the tools in order and synthesizes the result.
 
 ## Handling the honest misses
 
-- If the incumbent lookup returns `grounded: false`, there's no clear incumbent — that's a *signal* (greenfield or genuinely new), not a failure.
+- If the incumbent lookup returns `grounded: false`, there is no confirmed incumbent. The work may be new, or the match may be unclear.
 - If `assess_market_depth` finds too few capable firms, the set-aside may not hold — surface that, don't smooth it over.
 
 ## Integration best practice — stay a doorway, not a wall

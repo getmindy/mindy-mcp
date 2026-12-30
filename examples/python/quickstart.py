@@ -41,7 +41,7 @@ async def main() -> None:
 
             # Honor the grounding contract: check _meta.grounded.
             print("\nResult:", result.content)
-            # if the server reports grounded=false, show "no match" —
+            # if the server reports grounded=false, show "not confirmed" —
             # never let a downstream model invent one.
 
 

@@ -8,7 +8,7 @@ If you just want to use Mindy interactively inside a client, you don't need this
 
 | Your context | Auth | Status |
 |---|---|---|
-| **An MCP client with a human present** — Claude Desktop, Cursor, Windsurf, Cline, Claude Code, any OAuth-capable MCP client | OAuth 2.1 (browser sign-in) | **Live everywhere.** This is the same flow that lists Mindy in Anthropic's connector directory — it's not Claude-specific; any compliant client works. |
+| **An MCP client with a human present** — Claude Desktop, Cursor, Windsurf, Cline, Claude Code, any OAuth-capable MCP client | OAuth 2.1 (browser sign-in) | **Live everywhere.** It's standard MCP, so it is not Claude-specific. |
 | **Programmatic / headless** — your backend, a cron job, an agent framework with no browser, CI | API key + `Authorization: Bearer` over HTTP | **Live.** Grab a key at Account → API keys (getmindy.ai/mcp/account?section=keys). |
 
 The takeaway: **"any platform" is already true for interactive use** across every MCP client, not just Claude. The API-key path — also live — extends that to pure-backend code with no human in the loop.
@@ -37,12 +37,12 @@ search_sam_opportunities  →  (for each notice_id)  find_predecessor_award  →
 
 **Enrich a known entity** — start with a name, end with a dossier.
 ```
-lookup_sam_entity  →  get_contractor_award_history  →  get_incumbent_financials
+lookup_sam_entity  →  get_contractor_award_history
 ```
 
 **Document pipeline** — a notice into a de-risked proposal skeleton.
 ```
-notice_id  →  extract_compliance_matrix  →  build_proposal_structure  →  scan_proposal_compliance  →  referee_proposal_compliance
+notice_id  →  extract_compliance_matrix  →  scan_proposal_compliance  →  referee_proposal_compliance
 ```
 
 **Guard the expensive tools** — the heaviest scans and the composite reports sit at the top price tiers, so gate them behind a cheaper check.
@@ -73,12 +73,11 @@ Two causes account for most first-connect failures:
 - **Wrong transport.** Mindy is **Streamable HTTP** — not stdio. A stdio-configured client won't connect.
 - **Wrong endpoint.** Use `https://mcp.getmindy.ai/mcp`. The retired `getmindy.ai/mcp/mcp` form fails specifically at the OAuth handshake, because the metadata resource must match byte-for-byte.
 
-## Handling grounded misses
+## Handling `grounded: false`
 
-Every tool can return `_meta.grounded: false`. In a built integration that's a *feature* — surface "no current match" honestly:
+A tool can return `_meta.grounded: false`. It can mean nothing was found, a lookup timed out, or a result is not corroborated. Show that to your user:
 
-- `find_predecessor_award` grounded:false → no clear incumbent. That's a signal (greenfield / genuinely new), not a failure.
-- `get_incumbent_financials` "no filing" → the firm is likely private. Report it; don't guess revenue.
+- `find_predecessor_award` grounded:false → no confirmed incumbent. The work may be new, or the match may be unclear.
 
 Never let a downstream model paper over a miss with a plausible sentence. → [grounding.md](grounding.md)
 

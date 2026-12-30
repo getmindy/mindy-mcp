@@ -11,11 +11,11 @@ Mindy is pay-as-you-go. You pay for calls that succeed, and nothing else.
 
 ## Pricing — read it live, never transcribe it
 
-Prices are **tiered** — currently **8 price points: 0 / 5 / 10 / 15 / 20 / 40 / 100 / 200 credits.** `get_balance` is the only 0-credit tool; the heaviest composite reports sit at the top of the scale.
+Prices are **tiered**. `get_balance` costs 0 credits; the heaviest composite reports sit at the top of the scale.
 
 **Do not rely on a per-tool price written in any static document — including this repo.** Prices change, and a transcribed number is wrong the moment it drifts. Read the current price for any tool from:
 
-- **[getmindy.ai/mcp/tools](https://getmindy.ai/mcp/tools)** — renders live from `listMcpTools()`
+- **[getmindy.ai/mcp/tools](https://getmindy.ai/mcp/tools)** — the live tool list
 - **`/api/mcp/catalog`** — for programmatic access
 
 ## The onboarding hazard worth knowing
