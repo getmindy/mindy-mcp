@@ -8,7 +8,7 @@ Mindy is made by GovCon Giants. It is not a government service.
 
 - "I run a commercial cleaning company in Florida. What federal work is out there?"
 - "Read solicitation [number] and tell me what I have to submit."
-- "What does the Department of Veterans Affairs buy, and how much goes to small businesses?"
+- "Which parts of the Department of Veterans Affairs spend the most on contracts, and how much do small businesses win?"
 - "Who are Leidos' biggest federal customers?"
 - "Should I bid on this one?"
 
@@ -20,7 +20,7 @@ The plugin connects to Mindy's server and adds five guided jobs:
 |---|---|
 | `find-contracts` | Looks for open notices, contracts ending soon, and planned purchases |
 | `review-solicitation` | Reads a notice and its attachments: what it asks for, what is due, and who likely holds the work now |
-| `research-agency` | Shows what an agency buys, who inside it buys, and who to contact |
+| `research-agency` | Shows an agency's priorities, which parts of it spend on contracts, what it plans to buy, and who to contact |
 | `research-contractor` | Shows a company's federal awards, customers and registration |
 | `bid-or-no-bid` | Works through a bid decision with you, one check at a time |
 
@@ -29,7 +29,7 @@ There are no scripts or hooks, and nothing runs on your computer.
 ## Set up
 
 1. Install the plugin. In Claude Code, run `/plugin install mindy --marketplace getmindy/mindy-mcp`.
-2. Connect Mindy when asked. A browser window opens where you sign in to Mindy, or create an account, and approve the connection.
+2. Connect Mindy when asked. A browser window opens where you sign in to Mindy and approve the connection. If you don't have an account yet, start at [getmindy.ai/pricing](https://getmindy.ai/pricing).
 3. Ask a question.
 
 ## Cost

@@ -1,16 +1,19 @@
 ---
 name: review-solicitation
-description: Read and explain a U.S. federal solicitation with Mindy. Use when the user pastes a solicitation number, a SAM.gov notice id or link, asks what an RFP, RFQ or sources sought notice requires, what is due and when, who holds the contract now, or what happened to a past bid.
+description: Read and explain a U.S. federal solicitation with Mindy. Use when the user pastes a solicitation number, a SAM.gov notice id or link, asks what an RFP, RFQ or sources sought notice requires, what is due and when, or who likely holds the contract now, or wants to find a notice they bid on before.
 ---
 
 # Review a solicitation
 
-1. Call `lookup_solicitation` with the number, id or description the user gave. If it returns a possible match and not a resolved one, show it and ask whether it is the right notice before going on.
-2. State the title, buyer, notice type, response deadline with its time zone, set-aside, and whether it is still open. A closed notice is not the same as an awarded contract.
+1. Call `lookup_solicitation` with the number, id or description the user gave. If it returns a possible match and not a resolved one, show it and ask whether it is the right notice before going on. A notice that only mentions the number is not that solicitation.
+2. State the title, buyer, response deadline and whether it is still open, from that result.
+   - If the result says a newer version exists, say so, do not give the older deadline as current, and offer to open the latest one.
+   - If it reports conflicting deadlines, show each of them.
+   - Closed does not mean awarded. Mindy does not know how the user's own bid turned out.
 3. Pick only what the question needs:
    - What it asks for: `get_solicitation_documents`. Read the first part of each file. Say which files still have unread text before you say something is missing from them.
    - Every requirement and what to submit: `extract_compliance_matrix`. Show the verified requirements with their source quote and document. Do not present withheld items as requirements, and say so if the extraction is partial.
-   - Who has the work now: `get_solicitation_incumbent`. Call it the likely current holder and give the reason for the match. If there is no clear match, say so.
+   - Who has the work now: `get_solicitation_incumbent`. Call it the likely current holder and give the reason for the match. If there is no clear match, say so. This result also gives the notice type and set-aside.
 4. Lead with the answer to what they asked, then the deadline, then anything that could rule them out.
 
 Offer the next step, but do not run every tool on the list. Each one uses credits.

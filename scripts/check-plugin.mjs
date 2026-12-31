@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Checks plugins/mindy before a release:
-//   - every Mindy tool a skill names is in the live public catalog
+//   - every Mindy tool a skill names is in the live public catalog (names only: it does not
+//     check that a tool takes or returns what the skill says)
 //   - no copy carries a claim or tool count we have retired
 //   - each skill's folder name matches its front matter
 // Usage: node scripts/check-plugin.mjs [catalog.json]   (default: the live catalog)
@@ -31,6 +32,8 @@ const live = new Set();
 if (!live.has('find_opportunities')) throw new Error('The catalog has no find_opportunities, so it was not read correctly.');
 
 const BANNED = [/never makes? (things|anything) up/i, /grounded every time/i, /hand-verified/i, /\b\d+\+? (tools|live tools)\b/i, /guarantee/i, /\bconfirmed incumbent/i];
+// Result fields a skill may name. They look like tool names but are not.
+const FIELDS = new Set(['small_business_share', 'recipient_small_business_share']);
 const files = ['README.md', '.claude-plugin/plugin.json'];
 let named = 0;
 for (const dir of readdirSync(new URL('skills/', ROOT))) {
@@ -40,6 +43,7 @@ for (const dir of readdirSync(new URL('skills/', ROOT))) {
   const name = text.match(/^name: (.+)$/m)?.[1];
   if (name !== dir) problems.push(`${path}: front matter name "${name}" does not match its folder`);
   for (const [, tool] of text.matchAll(/`([a-z]+(?:_[a-z]+)+)`/g)) {
+    if (FIELDS.has(tool)) continue;
     named++;
     if (!live.has(tool)) problems.push(`${path}: "${tool}" is not in the public tool catalog`);
   }

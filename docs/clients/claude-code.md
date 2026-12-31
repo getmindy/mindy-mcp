@@ -15,7 +15,7 @@ Or add only the server:
 claude mcp add --transport http mindy https://mcp.getmindy.ai/mcp
 ```
 
-The first tool call triggers browser OAuth at `getmindy.ai/mcp`; 100 free credits land on connect.
+The first tool call triggers browser OAuth at `getmindy.ai/mcp`.
 
 Verify:
 
