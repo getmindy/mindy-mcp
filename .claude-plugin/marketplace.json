@@ -1,0 +1,12 @@
+{
+  "name": "getmindy",
+  "owner": { "name": "GovCon Giants", "email": "support@getmindy.ai" },
+  "description": "Plugins from Mindy, federal contracting research by GovCon Giants.",
+  "plugins": [
+    {
+      "name": "mindy",
+      "source": "./plugins/mindy",
+      "description": "Research U.S. federal contracts with Mindy: find work, read a solicitation, study a buyer or a competitor, and decide whether to bid."
+    }
+  ]
+}
