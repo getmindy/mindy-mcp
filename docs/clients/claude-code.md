@@ -1,6 +1,15 @@
 # Claude Code
 
-Add Mindy as a remote MCP server:
+Install the plugin, which connects Mindy and adds guided jobs for finding work, reading a solicitation, researching a buyer or a company, and deciding whether to bid:
+
+```bash
+claude plugin marketplace add getmindy/mindy-mcp
+claude plugin install mindy@getmindy
+```
+
+Then start Claude Code, run `/mcp`, choose Mindy, and sign in.
+
+Or add only the server:
 
 ```bash
 claude mcp add --transport http mindy https://mcp.getmindy.ai/mcp

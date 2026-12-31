@@ -1,0 +1,16 @@
+{
+  "name": "mindy",
+  "displayName": "Mindy by GovCon Giants",
+  "version": "1.0.0",
+  "description": "Research U.S. federal contracts with Mindy: find work, read a solicitation, study a buyer or a competitor, and decide whether to bid. Needs a Mindy account; most lookups use Mindy credits.",
+  "author": { "name": "GovCon Giants", "email": "support@getmindy.ai", "url": "https://getmindy.ai" },
+  "homepage": "https://getmindy.ai/mcp",
+  "repository": "https://github.com/getmindy/mindy-mcp",
+  "license": "MIT",
+  "keywords": ["government-contracting", "govcon", "federal-contracts", "sam-gov", "solicitations", "small-business"],
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://github.com/getmindy/mindy-mcp/tree/main/plugins/mindy",
+  "supportUrl": "https://getmindy.ai/support",
+  "privacyPolicyUrl": "https://getmindy.ai/privacy",
+  "termsOfServiceUrl": "https://getmindy.ai/terms"
+}
