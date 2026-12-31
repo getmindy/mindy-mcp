@@ -13,4 +13,6 @@ Per-client specifics:
 - [Claude Desktop](claude-desktop.md)
 - [Cursor](cursor.md)
 - [Claude Code](claude-code.md)
+- [Google Antigravity](antigravity.md)
+- [Grok Build and Grok chat](grok-build.md)
 - [OpenAI & Windsurf (and other MCP clients)](openai-windsurf.md)

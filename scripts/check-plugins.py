@@ -38,7 +38,7 @@ for field in ("name", "version", "license", "description"):
         problems.append(f"{field} is missing or differs: {values}")
 
 for name in MCP_CONFIGS:
-    urls = [s.get("url") for s in load(PLUGIN / name).get("mcpServers", {}).values()]
+    urls = [s.get("serverUrl", s.get("url")) for s in load(PLUGIN / name).get("mcpServers", {}).values()]
     if urls != [ENDPOINT]:
         problems.append(f"{name}: expected only {ENDPOINT}, found {urls}")
 

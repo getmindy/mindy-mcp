@@ -15,7 +15,7 @@ Check it with `grok mcp doctor mindy`, or list the tools with `grok mcp list-too
 
 ## Grok Build desktop app
 
-Copy the `plugins/mindy` folder to `~/.cursor/plugins/local/mindy` (the app still uses its older folder name), then restart it. Open **Customize** to confirm Mindy is there. On Enterprise, an admin has to allow local plugins first.
+Copy the `plugins/mindy` folder to `~/.cursor/plugins/local/mindy` (the app still uses its older folder name), then restart it. Open **Customize** to confirm Mindy is there, and sign in to Mindy when the app asks. The tools don't work until you do. On Enterprise, an admin has to allow local plugins first.
 
 These steps come from [xAI's plugin guide](https://docs.grok.com/build/agents-window/plugins). We haven't tested Mindy in the desktop app yet.
 
