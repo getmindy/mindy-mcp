@@ -1,0 +1,16 @@
+{
+  "name": "getmindy",
+  "owner": {
+    "name": "GovCon Giants"
+  },
+  "metadata": {
+    "description": "Mindy, federal contracting research by GovCon Giants"
+  },
+  "plugins": [
+    {
+      "name": "mindy",
+      "source": "plugins/mindy",
+      "description": "Federal contracting research in your agent: find open opportunities, see who likely holds a contract now, and study agencies, competitors and pricing. Sign in with a Mindy account. Some tools use Mindy credits."
+    }
+  ]
+}

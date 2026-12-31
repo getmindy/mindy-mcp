@@ -1,0 +1,21 @@
+{
+  "name": "mindy",
+  "version": "1.0.0",
+  "description": "Federal contracting research in your agent: find open opportunities, see who likely holds a contract now, and study agencies, competitors and pricing. Sign in with a Mindy account. Some tools use Mindy credits.",
+  "author": {
+    "name": "GovCon Giants",
+    "url": "https://govcongiants.com"
+  },
+  "homepage": "https://getmindy.ai/mcp",
+  "repository": "https://github.com/getmindy/mindy-mcp",
+  "license": "MIT",
+  "displayName": "Mindy by GovCon Giants",
+  "keywords": [
+    "mindy",
+    "getmindy",
+    "govcon giants",
+    "mindy govcon"
+  ],
+  "logo": "assets/logo.png",
+  "mcpServers": "./.mcp.json"
+}
