@@ -9,11 +9,11 @@ description: Research a U.S. federal contractor with Mindy. Use when the user as
 2. Add only what the question needs:
    - A longer award history: `get_contractor_award_history`, using the company's UEI (its SAM.gov id) once you have it
    - Registration and certifications: `lookup_sam_entity`
-   - One contract in detail: `get_award_detail`, using the contract number
-3. For "who does this kind of work" or teaming partners, call `find_capable_contractors`. It needs an industry code (NAICS) or a product or service code (PSC). Never guess one. If the user has not given one, call `get_keyword_coverage` with what they do, show the leading codes, and let them choose.
+   - One contract in detail: `get_award_detail`, using the contract number. If it returns several, ask which one.
+3. For "who does this kind of work" or teaming partners, call `find_capable_contractors`. It needs an industry code (NAICS) or a product or service code (PSC). Never guess one. If the user has not given one, call `get_keyword_coverage` with what they do, show the leading codes, and let them choose. If it answered from related search terms because their own words matched nothing, say so.
    For the biggest firms, call `search_contractors` with a NAICS code or a state. Its keyword matches company names, not kinds of work.
 4. No match means the company is not in the award data Mindy searched. It does not prove the company has never had federal work. It may have been a subcontractor, or be listed under another name.
-5. Say what a dollar total covers, using the tool's own description of it when it gives one. If it doesn't, say the period and scope were not stated.
+5. Say what a dollar total covers, using the tool's own description of it when it gives one. If it doesn't, say the period and scope were not stated. A company profile can include its parent and sister companies, while an award history covers one registration, so do not compare the two totals.
 
 Link to the company's Mindy page when the tool gives one.
 
