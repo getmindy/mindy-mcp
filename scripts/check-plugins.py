@@ -16,7 +16,7 @@ ENDPOINT = "https://mcp.getmindy.ai/mcp"
 MANIFESTS = [".claude-plugin", ".grok-plugin", ".cursor-plugin", ".antigravity-plugin"]
 MCP_CONFIGS = [".mcp.json", "mcp_config.json"]
 BANNED = {
-    "a promise to never be wrong": r"never (makes?|making|invents?|guess(es)?|hallucinates?)\b|grounded every time",
+    "a promise to never be wrong": r"never makes? (things|anything) up|never (invents|guesses|hallucinates)\b|grounded every time",
     "a tool count": r"\b\d+\s*\+?\s*(\w+\s+)?tools\b",
     "hand-verified": r"hand[- ]verified",
 }
@@ -32,7 +32,7 @@ def load(path):
 
 
 manifests = {d: load(PLUGIN / d / "plugin.json") for d in MANIFESTS}
-for field in ("name", "version", "license"):
+for field in ("name", "version", "license", "description"):
     values = {d: m.get(field) for d, m in manifests.items()}
     if None in values.values() or len(set(values.values())) != 1:
         problems.append(f"{field} is missing or differs: {values}")

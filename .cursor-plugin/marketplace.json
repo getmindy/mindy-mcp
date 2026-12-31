@@ -10,7 +10,7 @@
     {
       "name": "mindy",
       "source": "plugins/mindy",
-      "description": "Federal contracting research in your agent: find open opportunities, see who likely holds a contract now, and study agencies, competitors and pricing. Sign in with a Mindy account. Some tools use Mindy credits."
+      "description": "Research U.S. federal contracts with Mindy: find work, read a solicitation, study a buyer or a competitor, and decide whether to bid. Needs a Mindy account; most lookups use Mindy credits."
     }
   ]
 }
