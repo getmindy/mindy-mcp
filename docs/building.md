@@ -18,8 +18,8 @@ The takeaway: **"any platform" is already true for interactive use** across ever
 ```
 connect  →  grant  →  call  →  refill
   │          │         │         │
-  │          │         │         └─ Plus / Scale plans; exactly-once accounting
-  │          │         └─ metered, atomic; debits when a call completes, failed = 0
+  │          │         │         └─ Plus / Scale plans
+  │          │         └─ metered per call; see credits.md
   │          └─ 100 free credits, once, on first connect
   └─ OAuth (browser) or API key (HTTP)
 ```
@@ -77,7 +77,7 @@ Two causes account for most first-connect failures:
 
 A tool can return `_meta.grounded: false`. It can mean nothing was found, a lookup timed out, or a result is not corroborated. Show that to your user:
 
-- `find_predecessor_award` grounded:false → no confirmed incumbent. The work may be new, or the match may be unclear.
+- `find_predecessor_award` grounded:false → no confirmed incumbent. If `_meta.degraded` is `true`, a lookup failed, so try again.
 
 Never let a downstream model paper over a miss with a plausible sentence. → [grounding.md](grounding.md)
 

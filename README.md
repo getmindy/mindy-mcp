@@ -31,7 +31,7 @@ Developers buy infrastructure. Here's the infrastructure:
 - **Determinations, not just rows.** Mindy applies the GovCon reasoning on top of the data — "is this a supportable set-aside," "who's the likely incumbent," "what should you charge" — so you build on conclusions, not raw records.
 - **A machine-readable flag.** Tool responses can carry `_meta.grounded`, which your code can read. → [docs/grounding.md](docs/grounding.md)
 - **Curated contact rosters.** SBLO contacts at primes and the OSBP directory by command. Names and mailboxes change, and the OSBP tool marks which ones were seen on an official page, and when. Confirm a contact before you rely on it.
-- **Honest billing.** Metered per call. A call that fails costs **0 credits**; a search that finds nothing is usually still charged. First connect grants **100 free credits**. → [docs/credits.md](docs/credits.md)
+- **Metered per call.** What is charged and what isn't is on the credits page. First connect grants **100 free credits**. → [docs/credits.md](docs/credits.md)
 
 ## Connect
 

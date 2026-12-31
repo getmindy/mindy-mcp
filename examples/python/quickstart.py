@@ -39,10 +39,7 @@ async def main() -> None:
                 {"keyword": "IT staffing", "set_aside": "SBA"},
             )
 
-            # Honor the grounding contract: check _meta.grounded.
             print("\nResult:", result.content)
-            # if the server reports grounded=false, show "not confirmed" —
-            # never let a downstream model invent one.
 
 
 if __name__ == "__main__":

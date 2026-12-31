@@ -27,7 +27,3 @@ A confident wrong answer can cost someone a bid, so carry the flag through to yo
 ## The rule for agents
 
 If you're orchestrating Mindy inside an LLM agent, instruct the model: **when `grounded` is false, say so.** Do not let the model fill the gap with a plausible sentence.
-
----
-
-How tool output is checked: [../AUDIT.md](../AUDIT.md).

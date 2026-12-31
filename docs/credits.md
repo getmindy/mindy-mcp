@@ -1,13 +1,12 @@
 # Credits
 
-Mindy is pay-as-you-go. You pay for calls that complete, usually including a search that finds nothing.
+Mindy is pay-as-you-go. Most calls that complete are charged, including most that find nothing. A call that fails costs 0.
 
 ## The rules
 
 - **100 free credits** on first connect — a one-time welcome grant.
-- **Metered per call.** Balance is checked, the tool runs, then credits are debited.
+- **Metered per call.** Each tool has its own price.
 - **A call that fails costs 0.** That covers errors, and lookups that came back empty because a source failed or timed out.
-- **A real "nothing found" is usually charged.** The lookup ran and that is the answer.
 
 ## Pricing — read it live, never transcribe it
 
