@@ -1,21 +1,22 @@
 ---
 name: research-agency
-description: Research a U.S. federal agency or buying office as a customer with Mindy. Use when the user asks what an agency buys, how much it spends, how much goes to small businesses, what problems or priorities it has, what it plans to buy, or who to contact there.
+description: Research a U.S. federal agency or buying office as a customer with Mindy. Use when the user asks how much an agency spends on contracts, which parts of it buy, how much goes to small businesses, what problems or priorities it has, what it plans to buy, or who to contact there.
 ---
 
 # Research a federal buyer
 
 1. Work out the agency the user means. If a name could be several offices, ask which one.
 2. Choose the tool that answers the question:
-   - Priorities, published audit findings and top spending areas: `get_agency_intel`
-   - Which parts of the agency buy, and the small business share: `get_agency_spending_detail`
+   - Priorities and published audit findings: `get_agency_intel`
+   - Which parts of the agency buy, and the small business share: `get_agency_spending_detail`. It returns two shares. `recipient_small_business_share` is how much small businesses won, and answers "how much goes to small businesses". `small_business_share` is how much was set aside for them. Say which one you are giving.
    - Planned purchases: `get_agency_forecasts`
    - Contracts ending soon: `get_expiring_contracts`
    - Small business office: `lookup_federal_osbp`
    - Named people at a buying office: `search_federal_contacts`
 3. For a broad question such as "tell me about this agency", start with the first two and offer the rest.
-4. Give the fiscal year with every spending figure. These are contract dollars, not the agency's whole budget.
-5. For contacts, show when each was last seen or verified if the tool says so. Say they should be confirmed, because people move. Never guess an email address or phone number.
+4. If the figures cover a parent department and not the office the user asked about, say so.
+5. Give the fiscal year with every spending figure. These are contract dollars, not the agency's whole budget.
+6. For contacts, show when each was last seen or verified if the tool says so. Say they should be confirmed, because people move. Never guess an email address or phone number.
 
 End with one sensible next step for this buyer.
 
