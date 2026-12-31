@@ -37,7 +37,7 @@ Ask your agent something a contractor would ask. For example:
 
 > "Search SAM for open IT staffing opportunities set aside for small business."
 
-That routes to `search_sam_opportunities` and returns live, currently-open solicitations. One credit, debited only because it succeeded.
+That routes to `search_sam_opportunities` and returns live, currently-open solicitations. Its price is on the [live tool list](https://getmindy.ai/mcp/tools).
 
 Try a chain next:
 

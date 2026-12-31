@@ -19,7 +19,7 @@ The takeaway: **"any platform" is already true for interactive use** across ever
 connect  →  grant  →  call  →  refill
   │          │         │         │
   │          │         │         └─ Plus / Scale plans; exactly-once accounting
-  │          │         └─ metered, atomic; debits only on success, failed = 0
+  │          │         └─ metered, atomic; debits when a call completes, failed = 0
   │          └─ 100 free credits, once, on first connect
   └─ OAuth (browser) or API key (HTTP)
 ```
@@ -55,7 +55,7 @@ Worked end-to-end version with prompts and grounded-miss handling: [examples/rec
 
 ## Know which half of the pipeline you're calling
 
-The proposal tools split into **analysis** (requirement harvest, outline, DQ scan, referee) and **drafting** (narrative generation). Both are on the surface. The analysis tools run cleanly on inputs you pass. The drafting tools produce their best, evidence-woven output when they can reach a logged-in user's private past-performance Vault — which an external agent won't have, so expect grounded-but-generic drafts when you call them headless. See [concepts.md](concepts.md).
+The proposal tools split into **analysis** (requirement harvest, DQ scan, referee) and **drafting** (narrative generation). Both are on the surface. The analysis tools run cleanly on inputs you pass. The drafting tools produce their best, evidence-woven output when they can reach a logged-in user's private past-performance Vault — which an external agent won't have, so expect grounded-but-generic drafts when you call them headless. See [concepts.md](concepts.md).
 
 ## The house style — build additive, not terminal
 

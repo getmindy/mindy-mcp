@@ -23,7 +23,7 @@ Everything in the catalog operates on a handful of federal-contracting primitive
 
 **1. Grounded flag.** Responses can carry `_meta.grounded`. `false` means the result is not confirmed. It can mean nothing was found, a lookup timed out, or a result is not corroborated. Treat it as its own branch in your code, and if an LLM sits downstream, instruct it to say so. → [grounding.md](grounding.md)
 
-**2. Metered and atomic.** You pay per *successful* call; a failed call costs 0. Because cost is per-tool and deterministic, you can **budget a chain before you run it** — read live prices from [getmindy.ai/mcp/tools](https://getmindy.ai/mcp/tools), never a transcribed number. → [credits.md](credits.md)
+**2. Metered and atomic.** You pay per call that completes, usually including one that finds nothing; a call that fails costs 0. Prices are set per tool, so you can **budget a chain before you run it** — read live prices from [getmindy.ai/mcp/tools](https://getmindy.ai/mcp/tools), never a transcribed number. → [credits.md](credits.md)
 
 **3. Stateless and composable.** Tools don't remember anything between calls. You pass the output of one as the input to the next — the *chain lives in your code or your agent*, not inside Mindy. This is what makes Mindy a building block instead of an app: you assemble the workflow.
 

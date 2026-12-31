@@ -1,10 +1,10 @@
 # The Grounding Contract
 
-The first thing to know before you build on Mindy: **read the `_meta.grounded` flag before you show a result.**
+The first thing to know before you build on Mindy: **read the `_meta.grounded` flag, when a tool sends it, before you show a result.**
 
 ## `_meta.grounded`
 
-Tool responses can carry a machine-readable flag:
+Some tools send a machine-readable flag. Others don't, and `get_solicitation_incumbent` uses `grounded_notice` and `grounded_incumbent` instead:
 
 ```json
 {
@@ -13,7 +13,7 @@ Tool responses can carry a machine-readable flag:
 }
 ```
 
-- `grounded: true` — the result is backed by data the tool actually retrieved.
+- `grounded: true` — the tool returned a result it treats as supported. Individual fields can still be unverified, so read any status fields next to them.
 - `grounded: false` — the result is not confirmed. It can mean nothing was found, a lookup timed out, or a result is not corroborated. Read the rest of the response before you tell a user "none found."
 
 ## Why it matters for your integration

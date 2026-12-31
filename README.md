@@ -31,7 +31,7 @@ Developers buy infrastructure. Here's the infrastructure:
 - **Determinations, not just rows.** Mindy applies the GovCon reasoning on top of the data — "is this a supportable set-aside," "who's the likely incumbent," "what should you charge" — so you build on conclusions, not raw records.
 - **A machine-readable flag.** Tool responses can carry `_meta.grounded`, which your code can read. → [docs/grounding.md](docs/grounding.md)
 - **Curated contact rosters.** SBLO contacts at primes and the OSBP directory by command. Names and mailboxes change, and the OSBP tool marks which ones were seen on an official page, and when. Confirm a contact before you rely on it.
-- **Honest billing.** Metered per successful call; a failed call costs **0 credits**. First connect grants **100 free credits**. → [docs/credits.md](docs/credits.md)
+- **Honest billing.** Metered per call. A call that fails costs **0 credits**; a search that finds nothing is usually still charged. First connect grants **100 free credits**. → [docs/credits.md](docs/credits.md)
 
 ## Connect
 
@@ -66,7 +66,7 @@ Tools are grouped by what a bidder is trying to do. The current list and prices 
 | **Solicitation Documents** | Get the docs out | `get_solicitation_documents` |
 | **Curated Rosters** | Small-business contacts at primes and agencies | `get_sblo_contact`, `lookup_federal_osbp` |
 
-Tool names and schemas are self-describing over MCP. Prices are at [getmindy.ai/mcp/tools](https://getmindy.ai/mcp/tools) and in `/api/mcp/catalog`. **Never rely on a tool count or credit price transcribed into a static doc** — read the live catalog. This repo deliberately carries no per-tool prices for that reason.
+Tool names and schemas are self-describing over MCP. Prices are at [getmindy.ai/mcp/tools](https://getmindy.ai/mcp/tools) and in `/api/mcp/catalog`. **Never rely on a tool count or credit price transcribed into a static doc** — read the live catalog. Apart from the free `get_balance`, this repo deliberately carries no per-tool prices for that reason.
 
 ## Examples
 
