@@ -9,11 +9,13 @@ grok mcp login mindy
 
 `--trust` lets the plugin's MCP server load. The plugin runs no hooks and no local commands: it contains skills and one remote server, `https://mcp.getmindy.ai/mcp`. The second command opens a browser so you can sign in to Mindy.
 
-Check it with `grok mcp doctor mindy`, or list the tools with `grok mcp list-tools mindy`.
+Check it with `grok mcp doctor mindy`, or list the tools with `grok mcp list-tools mindy`. These commands are in Grok Build 1.0.122; if yours doesn't have them, start `grok`, type `/mcps` and sign in there.
 
 ## Grok Build desktop app
 
-Copy the `plugins/mindy` folder to `~/.cursor/plugins/local/mindy` (the app still uses its older folder name), then restart it. Open **Customize** to confirm Mindy is there, and sign in when it asks.
+Copy the `plugins/mindy` folder to `~/.cursor/plugins/local/mindy` (the app still uses its older folder name), then restart it. Open **Customize** to confirm Mindy is there. On Enterprise, an admin has to allow local plugins first.
+
+These steps come from [xAI's plugin guide](https://docs.grok.com/build/agents-window/plugins). We haven't tested Mindy in the desktop app yet.
 
 ## Grok chat
 
