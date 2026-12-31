@@ -8,8 +8,8 @@ description: Research a U.S. federal agency or buying office as a customer with 
 1. Work out the agency the user means. If a name could be several offices, ask which one.
 2. Choose the tool that answers the question:
    - Priorities and published audit findings: `get_agency_intel`
-   - Which parts of the agency buy, and the small business share: `get_agency_spending_detail`. It returns two shares. `recipient_small_business_share` is how much small businesses won, and answers "how much goes to small businesses". `small_business_share` is how much was set aside for them. Say which one you are giving.
-   - Planned purchases: `get_agency_forecasts`
+   - Which parts of the agency buy, and the small business share: `get_agency_spending_detail`. It returns two shares. `recipient_small_business_share` is how much small businesses won, and answers "how much goes to small businesses". `small_business_share` is how much was set aside for them. Say which one you are giving. Some agencies, such as Veterans Affairs, are reported as one buyer, so there is no breakdown to show.
+   - Planned purchases: `get_agency_forecasts`. Mindy does not hold every agency's forecasts, so finding none does not mean none are planned.
    - Contracts ending soon: `get_expiring_contracts`
    - Small business office: `lookup_federal_osbp`
    - Named people at a buying office: `search_federal_contacts`

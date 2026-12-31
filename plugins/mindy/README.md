@@ -8,7 +8,7 @@ Mindy is made by GovCon Giants. It is not a government service.
 
 - "I run a commercial cleaning company in Florida. What federal work is out there?"
 - "Read solicitation [number] and tell me what I have to submit."
-- "Which parts of the Department of Veterans Affairs spend the most on contracts, and how much do small businesses win?"
+- "Which parts of the Department of Homeland Security spend the most on contracts, and how much do small businesses win?"
 - "Who are Leidos' biggest federal customers?"
 - "Should I bid on this one?"
 

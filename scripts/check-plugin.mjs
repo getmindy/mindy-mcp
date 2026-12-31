@@ -33,7 +33,7 @@ if (!live.has('find_opportunities')) throw new Error('The catalog has no find_op
 
 const BANNED = [/never makes? (things|anything) up/i, /grounded every time/i, /hand-verified/i, /\b\d+\+? (tools|live tools)\b/i, /guarantee/i, /\bconfirmed incumbent/i];
 // Result fields a skill may name. They look like tool names but are not.
-const FIELDS = new Set(['small_business_share', 'recipient_small_business_share']);
+const FIELDS = new Set(['small_business_share', 'recipient_small_business_share', 'capable_depth', 'market_depth']);
 const files = ['README.md', '.claude-plugin/plugin.json'];
 let named = 0;
 for (const dir of readdirSync(new URL('skills/', ROOT))) {

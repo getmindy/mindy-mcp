@@ -8,7 +8,7 @@ description: Read and explain a U.S. federal solicitation with Mindy. Use when t
 1. Call `lookup_solicitation` with the number, id or description the user gave. If it returns a possible match and not a resolved one, show it and ask whether it is the right notice before going on. A notice that only mentions the number is not that solicitation.
 2. State the title, buyer, response deadline and whether it is still open, from that result.
    - If the result says a newer version exists, say so, do not give the older deadline as current, and offer to open the latest one.
-   - If it reports conflicting deadlines, show each of them.
+   - If it reports a deadline conflict, say so and show the dates it gives.
    - Closed does not mean awarded. Mindy does not know how the user's own bid turned out.
 3. Pick only what the question needs:
    - What it asks for: `get_solicitation_documents`. Read the first part of each file. Say which files still have unread text before you say something is missing from them.
