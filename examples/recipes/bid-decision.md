@@ -21,7 +21,7 @@ A capable agent calls the tools in order and synthesizes the result.
 
 ## Handling the honest misses
 
-- If `get_solicitation_incumbent` returns `grounded_incumbent: false`, or `find_predecessor_award` returns `_meta.grounded: false`, there is no confirmed incumbent. If `_meta.degraded` is `true`, a lookup failed, so try again.
+- If `get_solicitation_incumbent` returns `grounded_incumbent: false`, or `find_predecessor_award` returns `_meta.grounded: false`, there is no confirmed incumbent. That does not prove there isn't one: the search may have failed.
 - If `assess_market_depth` finds too few capable firms, the set-aside may not hold — surface that, don't smooth it over.
 
 ## Integration best practice — stay a doorway, not a wall

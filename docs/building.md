@@ -77,7 +77,7 @@ Two causes account for most first-connect failures:
 
 A tool can return `_meta.grounded: false`. It can mean nothing was found, a lookup timed out, or a result is not corroborated. Show that to your user:
 
-- `find_predecessor_award` grounded:false → no confirmed incumbent. If `_meta.degraded` is `true`, a lookup failed, so try again.
+- `find_predecessor_award` grounded:false → no confirmed incumbent. That does not prove there isn't one: the search may have failed.
 
 Never let a downstream model paper over a miss with a plausible sentence. → [grounding.md](grounding.md)
 
