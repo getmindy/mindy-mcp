@@ -21,15 +21,15 @@ New to Mindy? Read in this order — the first two are the *why*, not just the *
 1. **[Concepts](docs/concepts.md)** — the mental model. What Mindy is, the federal-contracting objects every tool operates on, and the three properties (grounded, metered, stateless) that shape how you build. ~5 min, and the rest of the repo makes sense after it.
 2. **[Building on Mindy](docs/building.md)** — how to compose the tools from any platform: the two auth paths, the lifecycle, the four composition patterns, and the integration house style.
 3. **[Tool catalog](docs/tools.md)** — an orientation map of the tool groups. The authoritative live list + prices: **[getmindy.ai/mcp/tools](https://getmindy.ai/mcp/tools)**.
-4. **[Grounding contract](docs/grounding.md)** — how Mindy flags a call that found nothing, and how to preserve that through your layer.
+4. **[Grounding contract](docs/grounding.md)** — the `_meta.grounded` flag, and how to preserve it through your layer.
 
 ## Why build on Mindy
 
 Developers buy infrastructure. Here's the infrastructure:
 
-- **15+ live federal & proprietary sources, one interface.** SAM.gov, USASpending, GSA CALC, SEC EDGAR, Grants.gov, the Federal Register, a federal contacts directory, a contractor award database — merged, deduped, and DoDAAC-anchored so a sub-agency returns *its* opportunities, not the whole-department firehose.
+- **Live federal & proprietary sources, one interface.** SAM.gov, USASpending, GSA CALC, SEC EDGAR, Grants.gov, a federal contacts directory, a contractor award database — merged, deduped, and DoDAAC-anchored so a sub-agency returns *its* opportunities, not the whole-department firehose.
 - **Determinations, not just rows.** Mindy applies the GovCon reasoning on top of the data — "is this a supportable set-aside," "who's the likely incumbent," "what should you charge" — so you build on conclusions, not raw records.
-- **A flag for empty results.** Tool responses carry a machine-readable `_meta.grounded` flag; `grounded: false` means "we found nothing." → [docs/grounding.md](docs/grounding.md)
+- **A machine-readable flag.** Tool responses can carry `_meta.grounded`, which your code can read. → [docs/grounding.md](docs/grounding.md)
 - **A moat you can't rebuild.** The roster tools sit on hand-verified data — SBLO contacts at primes, the OSBP directory by command — assembled by hand, not scraped. They're access-gated (an authenticated subscriber account, to stop bulk extraction). No public API tells you *who to call to team* on a subcontract.
 - **Honest billing.** Metered per successful call; a failed call costs **0 credits**. First connect grants **100 free credits**. → [docs/credits.md](docs/credits.md)
 
@@ -53,17 +53,17 @@ In Claude Desktop: **Settings → Connectors → Add custom connector**, paste t
 
 ## What's in the catalog
 
-Tools are grouped by what a bidder is trying to do. The current list and prices are at **[getmindy.ai/mcp/tools](https://getmindy.ai/mcp/tools)** (live from `listMcpTools()`) / `/api/mcp/catalog`. The map in [docs/tools.md](docs/tools.md) is orientation only.
+Tools are grouped by what a bidder is trying to do. The current list and prices are at **[getmindy.ai/mcp/tools](https://getmindy.ai/mcp/tools)** and `/api/mcp/catalog`. The map in [docs/tools.md](docs/tools.md) is orientation only.
 
 | Group | Does what | Sample tools |
 |---|---|---|
 | **Opportunity Discovery** | Find the work — open, upcoming, expiring | `search_sam_opportunities`, `get_expiring_contracts`, `get_agency_forecasts` |
-| **Competitive Intelligence** | Size up the field | `get_contractor_profile`, `find_predecessor_award`, `get_incumbent_financials` |
+| **Competitive Intelligence** | Size up the field | `get_contractor_profile`, `find_predecessor_award`, `get_solicitation_incumbent` |
 | **Market, Pricing & Positioning** | Shape the bid | `get_pricing_intel`, `assess_market_depth`, `get_keyword_coverage` |
 | **Agency & Award Intelligence** | Know the buyer | `get_agency_intel`, `get_agency_spending_detail`, `get_award_detail` |
 | **Contacts & Events** | Who to talk to, where to show up | `search_federal_contacts`, `search_federal_events` |
 | **Proposal Pipeline** | Decide → build → de-risk | `evaluate_bid_decision`, `extract_compliance_matrix`, `referee_proposal_compliance` |
-| **Solicitation Documents** | Get the docs out | `get_solicitation_documents`, `extract_statement_of_work` |
+| **Solicitation Documents** | Get the docs out | `get_solicitation_documents` |
 | **Curated Rosters** 🔒 | Hand-verified contact data (access-gated) | `get_sblo_contact`, `lookup_federal_osbp` |
 
 Tool schemas, the full list, and prices are self-describing over MCP and published live at [getmindy.ai/mcp/tools](https://getmindy.ai/mcp/tools). **Never rely on a tool count or credit price transcribed into a static doc** — read the live catalog. This repo deliberately carries no per-tool prices for that reason.
