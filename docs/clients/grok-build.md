@@ -1,5 +1,7 @@
 # Mindy in Grok Build and Grok
 
+You need a Mindy account first. If you don't have one, start at [getmindy.ai/pricing](https://getmindy.ai/pricing).
+
 ## Grok Build in the terminal
 
 ```bash
