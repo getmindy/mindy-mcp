@@ -13,7 +13,7 @@ The distinction that matters: a raw data API gives you rows. Mindy gives you a *
 Everything in the catalog operates on a handful of federal-contracting primitives. Learn these and tool selection becomes obvious.
 
 - **Opportunity / `notice_id`** — an open solicitation. The `notice_id` is the **join key** across many tools: pass it to `get_solicitation_documents`, `extract_compliance_matrix`, `get_solicitation_incumbent`. `find_predecessor_award` is different: it takes the opportunity's title, not a `notice_id`. If you have a notice_id, most of the pipeline opens up.
-- **Contractor / recipient** — a firm that wins federal work, keyed by name or UEI. Feeds `get_contractor_profile`, `get_contractor_award_history`.
+- **Contractor / recipient** — a firm that wins federal work, keyed by name or UEI. `get_contractor_profile` takes the company name only; `get_contractor_award_history` takes a name or a UEI.
 - **Agency / buying office** — the buyer. **DoDAAC-anchored**, so a sub-agency (a USACE district, DARPA) resolves to *its* activity, not the whole department's firehose. This is why `search_agency_opps_by_office` returns something usable instead of 295 results.
 - **Award / PIID** — one specific contract. `get_award_detail` is the microscope.
 - **NAICS / PSC** — the market codes. **Important quirk:** NAICS is *not* a clean partition of the market. A single "obvious" code is often only ~28% of the real spend (that's what `get_keyword_coverage` exists to reveal).

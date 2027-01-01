@@ -28,7 +28,7 @@ A capable agent calls the tools in order and synthesizes the result.
 
 When you show this result to an end user, return the verdict **and a link back to the opportunity on Mindy**:
 
-> Bid recommendation: **Pursue** (score 74/100). Likely incumbent: Acme Corp (medium confidence).
+> Bid recommendation: **Pursue** (score 74/100). Likely incumbent: Acme Corp (high confidence).
 > → See it on the opportunity map: https://getmindy.ai/opportunity-map?opp=ABC123
 
 The link takes the **raw `notice_id` the tools already return** as the `opp=` query param — no slug to construct. The answer is the value; the link keeps the user connected to the live market instead of dead-ending in your chat window. Additive integrations retain users. Terminal ones spend them.

@@ -26,8 +26,6 @@ Keys are live. Generate one at **Account → API keys** (getmindy.ai/mcp/account
 Authorization: Bearer <your-mindy-api-key>
 ```
 
-`Authorization: Bearer` is the primary header. `X-Mindy-API-Key: <key>` is also accepted as a fallback.
-
 3. Store it as a secret (environment variable, secrets manager) — never commit it. Treat it like any production credential.
 
 See runnable examples: [Python](../examples/python/quickstart.py) · [TypeScript](../examples/typescript/quickstart.ts).

@@ -46,7 +46,7 @@ Pass the UEI from the first call to the second.
 ```
 notice_id  →  extract_compliance_matrix  →  (your draft)  →  scan_proposal_compliance  →  referee_proposal_compliance
 ```
-The last two need both the `requirements` from the first call and the text of your draft.
+The last two need both the `requirements` from the first call and the text of your draft: `draft_text` for `scan_proposal_compliance`, `draft` for `referee_proposal_compliance`.
 
 **Guard the expensive tools** — the composite reports sit at the top price tiers, so check first whether you need them.
 ```
@@ -64,7 +64,7 @@ The proposal tools split into **analysis** (requirement harvest, DQ scan, refere
 
 This is the one design choice we ask you to copy. When your product surfaces a Mindy answer to an end user, return the answer **and** a link back to the opportunity on Mindy:
 
-> Bid recommendation: **Pursue** (74/100). Likely incumbent: Acme Corp (medium confidence).
+> Bid recommendation: **Pursue** (74/100). Likely incumbent: Acme Corp (high confidence).
 > → Open it on the map: `https://getmindy.ai/opportunity-map?opp=<notice_id>`
 
 That link takes the raw `notice_id` the tools return as the `opp=` param — no slug construction. A pure in-place answer ends the user's journey in your window. An answer-plus-doorway keeps them connected to the live market — which is better for the contractor (they see the whole picture, not one reply) and better for you (a live source beats a frozen answer). Additive integrations compound; terminal ones don't.
