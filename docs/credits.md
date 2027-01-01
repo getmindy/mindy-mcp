@@ -4,7 +4,7 @@ Mindy is pay-as-you-go. Most calls that complete are charged, including most tha
 
 ## The rules
 
-- **100 free credits** on first connect — a one-time welcome grant.
+- **100 credits, once per Mindy account.** They are added the first time the account connects to this server, unless it already received them at sign-up. If you don't have an account yet, the sign-in page sends you to [getmindy.ai/pricing](https://getmindy.ai/pricing) to start a 14-day trial of Pro or Team, which needs a card.
 - **Metered per call.** Each tool has a listed price.
 
 ## Pricing — read it live, never transcribe it

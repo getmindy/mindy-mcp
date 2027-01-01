@@ -2,7 +2,7 @@
 
 **Federal-contracting intelligence as tools any AI agent can call — on any platform.**
 
-Mindy exposes live federal procurement data — plus curated contact rosters — as credit-metered tools over the [Model Context Protocol](https://modelcontextprotocol.io). It's an HTTP endpoint: point Claude, Cursor, a backend service, or your own agent at it and it can search open solicitations, size up incumbents, price a bid, extract a compliance matrix, and pull the named contracting officer.
+Mindy exposes live federal procurement data — plus curated contact rosters — as credit-metered tools over the [Model Context Protocol](https://modelcontextprotocol.io). It's an HTTP endpoint: point Claude, Cursor, a backend service, or your own agent at it and it can search open federal solicitations, show the holder named on an expiring award, look up labor rates and past award values, extract a compliance matrix, and look up contacts at a buying office.
 
 This repo is for **developers building on Mindy** from whatever stack they're on. It teaches the model, documents the tools, and shows the patterns. The server itself is proprietary — this is how you *use* it.
 
@@ -28,10 +28,10 @@ New to Mindy? Read in this order — the first two are the *why*, not just the *
 Developers buy infrastructure. Here's the infrastructure:
 
 - **Live federal & proprietary sources, one interface.** SAM.gov, USASpending, GSA CALC, SEC EDGAR, Grants.gov, a federal contacts directory, a contractor award database — merged, deduped, and DoDAAC-anchored so a sub-agency returns *its* opportunities, not the whole-department firehose.
-- **Determinations, not just rows.** Mindy applies the GovCon reasoning on top of the data — "is this a supportable set-aside," "who's the likely incumbent," "what should you charge" — so you build on conclusions, not raw records.
+- **Records, and a reading of them.** Mindy returns records and, in some tools, its own reading of them, such as a likely incumbent, whether the Rule of Two looks met, a labor-rate range, or a bid or no-bid score based on your answers. Check those against the record before you rely on them.
 - **A machine-readable flag.** Tool responses can carry `_meta.grounded`, which your code can read. → [docs/grounding.md](docs/grounding.md)
 - **Curated contact rosters.** SBLO contacts at primes and the OSBP directory by command. Names and mailboxes change, and the OSBP tool marks which ones were seen on an official page, and when. Confirm a contact before you rely on it.
-- **Metered per call.** What is charged and what isn't is on the credits page. First connect grants **100 free credits**. → [docs/credits.md](docs/credits.md)
+- **Metered per call.** What is charged and what isn't is on the credits page. → [docs/credits.md](docs/credits.md)
 
 ## Connect
 
@@ -47,7 +47,7 @@ Developers buy infrastructure. Here's the infrastructure:
 }
 ```
 
-In Claude Desktop: **Settings → Connectors → Add custom connector**, paste the endpoint, **Connect → sign in → Allow**. Other clients take the same URL in their MCP config. First connect opens a browser sign-in and drops 100 free credits — no key to paste. This is standard MCP OAuth, so it works in every compliant client, not just Claude.
+In Claude Desktop: **Settings → Connectors → Add custom connector**, paste the endpoint, **Connect → sign in → Allow**. Other clients take the same URL in their MCP config. First connect opens a browser sign-in, with no key to paste. This is standard MCP OAuth, so it works in every compliant client, not just Claude.
 
 **Headless / your own backend** — grab an API key at **Account → API keys** and authenticate over HTTP instead of the browser. See [examples/python](examples/python) or [examples/typescript](examples/typescript).
 

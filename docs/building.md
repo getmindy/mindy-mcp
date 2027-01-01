@@ -20,7 +20,7 @@ connect  →  grant  →  call  →  refill
   │          │         │         │
   │          │         │         └─ credit plans
   │          │         └─ metered per call; see credits.md
-  │          └─ 100 free credits, once, on first connect
+  │          └─ 100 credits, once per account; see credits.md
   └─ OAuth (browser) or API key (HTTP)
 ```
 

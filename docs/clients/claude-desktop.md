@@ -10,7 +10,7 @@ Mindy connects as a **custom connector** with browser sign-in — no config file
    ```
 
 3. Click **Connect → sign in with Mindy → Allow.**
-4. 100 free credits land on first connect. Ask Claude to use Mindy — e.g. *"Search SAM for open small-business IT opportunities."*
+4. Ask Claude to use Mindy — e.g. *"Search SAM for open small-business IT opportunities."*
 
 That's it — add a connector, sign in, done. No key to paste.
 

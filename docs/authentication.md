@@ -9,7 +9,6 @@ For Claude Desktop, Cursor, Claude Code, Windsurf, Cline, and any MCP client wit
 1. Add the server (`https://mcp.getmindy.ai/mcp`) to your client.
 2. On the first tool call, the client opens the Mindy sign-in page (`getmindy.ai/oauth/authorize`) in a browser.
 3. Sign in. The client receives its token via the standard OAuth 2.1 authorization-code flow with PKCE — nothing to copy or paste.
-4. 100 free credits are granted on first connect.
 
 Tokens refresh automatically. If a client ever loses its grant, the next tool call re-triggers the browser sign-in.
 
