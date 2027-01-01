@@ -6,6 +6,8 @@ description: Read and explain a U.S. federal solicitation with Mindy. Use when t
 # Review a solicitation
 
 1. Call `lookup_solicitation` with the number, id or description the user gave. If it returns a possible match and not a resolved one, show it and ask whether it is the right notice before going on. A notice that only mentions the number is not that solicitation.
+   - If nothing matches and the user wants to know who holds or won the work, do not stop there. With a solicitation number or notice id, try `get_solicitation_incumbent`. With only a description, an agency or a place, try `search_past_contracts`, using the formal words for the work and only the filters the user gave. A contract it finds is a possible match: give the evidence and let the user confirm.
+   - If those find nothing either, say what you searched. It does not mean no contract exists.
 2. State the title, buyer, response deadline and whether it is still open, from that result.
    - If the result says a newer version exists, say so, do not give the older deadline as current, and offer to open the latest one.
    - If it reports a deadline conflict, say so and show the dates it gives.

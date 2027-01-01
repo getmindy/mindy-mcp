@@ -1,7 +1,7 @@
 {
   "name": "mindy",
   "displayName": "Mindy by GovCon Giants",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Research U.S. federal contracts with Mindy: find work, read a solicitation, study a buyer or a competitor, and decide whether to bid. Needs a Mindy account; most lookups use Mindy credits.",
   "author": { "name": "GovCon Giants", "email": "support@getmindy.ai", "url": "https://getmindy.ai" },
   "homepage": "https://getmindy.ai/mcp",
