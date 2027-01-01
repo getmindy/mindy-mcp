@@ -36,7 +36,7 @@ search_sam_opportunities  →  (for each notice_id)  get_solicitation_incumbent 
 ```
 `evaluate_bid_decision` takes your gate answers and factor ratings, not a `notice_id`. Call it with no arguments to get the gates and factors.
 
-**Enrich a known entity** — start with a name, end with a dossier.
+**Enrich a known entity** — start with a name, get its award history.
 ```
 lookup_sam_entity  →  get_contractor_award_history
 ```
@@ -54,7 +54,7 @@ first filter (assess_market_depth)  →  only if worth it  →  generate_market_
 ```
 Read live prices from [getmindy.ai/mcp/tools](https://getmindy.ai/mcp/tools) before wiring an automated flow — don't assume a number.
 
-Worked end-to-end version with prompts and grounded-miss handling: [examples/recipes/bid-decision.md](../examples/recipes/bid-decision.md).
+Worked end-to-end version with prompts and `grounded: false` handling: [examples/recipes/bid-decision.md](../examples/recipes/bid-decision.md).
 
 ## Know which half of the pipeline you're calling
 
@@ -83,7 +83,7 @@ A tool can return `_meta.grounded: false`. It can mean nothing was found, a look
 - `find_predecessor_award` takes the opportunity's `title`, plus NAICS and agency if you have them. It needs the title to search, and it does not take a `notice_id`. With a `notice_id`, use `get_solicitation_incumbent`.
 - `find_predecessor_award` grounded:false → no confirmed incumbent. That does not prove there isn't one: the search may have failed.
 
-Never let a downstream model paper over a miss with a plausible sentence. → [grounding.md](grounding.md)
+Never let a downstream model paper over a `false` with a plausible sentence. → [grounding.md](grounding.md)
 
 ---
 

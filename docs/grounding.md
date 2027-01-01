@@ -4,12 +4,12 @@ The first thing to know before you build on Mindy: **read the `_meta.grounded` f
 
 ## `_meta.grounded`
 
-Some tools send a machine-readable flag. Others don't, and `get_solicitation_incumbent` uses `_meta.grounded_notice` and `_meta.grounded_incumbent` instead:
+Some tools send a machine-readable flag. Others don't, and `get_solicitation_incumbent` uses `_meta.grounded_notice` and `_meta.grounded_incumbent` instead. This is a shortened response from `find_predecessor_award`:
 
-```json
+```
 {
-  "data": [ ... ],
-  "_meta": { "grounded": true }
+  "incumbent": { ... },
+  "_meta": { "grounded": true, "confidence": "high" }
 }
 ```
 
@@ -22,7 +22,7 @@ A confident wrong answer can cost someone a bid, so carry the flag through to yo
 
 - Check anything a bid depends on against its source.
 - `grounded: false` is a clean branch in your code — show that the result is not confirmed, don't paper over it.
-- Confidence-bearing tools (e.g. `find_predecessor_award`, `match_recompete_sow`) return an explicit confidence read rather than a false single answer when the signal is ambiguous.
+- Read the confidence too. `find_predecessor_award` can name one incumbent at medium or low confidence. `match_recompete_sow` returns `no_confident_match` when no single one stands out, with any candidates to review.
 
 ## The rule for agents
 

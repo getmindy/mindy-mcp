@@ -7,7 +7,7 @@ Mindy MCP supports two paths. Use the browser flow for interactive clients; use 
 For Claude Desktop, Cursor, Claude Code, Windsurf, Cline, and any MCP client with a human at the keyboard. It's standard MCP, so it is not Claude-specific.
 
 1. Add the server (`https://mcp.getmindy.ai/mcp`) to your client.
-2. On the first tool call, the client opens `getmindy.ai/mcp` in a browser.
+2. On the first tool call, the client opens the Mindy sign-in page (`getmindy.ai/oauth/authorize`) in a browser.
 3. Sign in. The client receives its token via the standard OAuth 2.1 authorization-code flow with PKCE — nothing to copy or paste.
 4. 100 free credits are granted on first connect.
 

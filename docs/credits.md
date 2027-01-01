@@ -1,6 +1,6 @@
 # Credits
 
-Mindy is pay-as-you-go. Most calls that complete are charged, including most that find nothing. A call that returns an error costs 0.
+Mindy is pay-as-you-go. Most calls that complete are charged, including most that find nothing. A call that fails with an error costs 0. A call that answers that something is missing can still be charged.
 
 ## The rules
 

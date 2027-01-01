@@ -27,7 +27,7 @@ Per-client instructions (where the config file lives, how to enable it):
 
 ## 2. Sign in
 
-The first time your client calls a Mindy tool, it opens a browser to `getmindy.ai/mcp`. Sign in once. **100 free credits** land on that first connect — roughly one full evaluation.
+The first time your client calls a Mindy tool, it opens a browser to the Mindy sign-in page (`getmindy.ai/oauth/authorize`). Sign in once. **100 free credits** land on that first connect — roughly one full evaluation.
 
 No key to copy, no secret to store. (For headless/CI where there's no browser, use an [API key](authentication.md) instead.)
 
