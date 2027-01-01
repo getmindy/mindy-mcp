@@ -27,7 +27,7 @@ Agency priorities and pain points, sub-agency spending, small-business goaling, 
 Named POCs at a buying office, industry days and matchmaking, and the recurring event calendar. Tool names at the live catalog.
 
 **Proposal Pipeline — *decide → build → de-risk***
-Splits in two. **Analysis** (verified: `extract_compliance_matrix`; plus bid decision, DQ scan, referee) works from the notice, text or ratings you pass. **Drafting** (verified: `draft_proposal`, plus a section drafter) generates the narrative — drafts can use the past performance saved in your own account's Vault, and stay general if nothing is saved there.
+Splits in two. **Analysis** (verified: `extract_compliance_matrix`; plus bid decision, DQ scan, referee) works from the notice, text or ratings you pass. **Drafting** (verified: `draft_proposal`, plus a section drafter) generates the narrative — drafts can use the past performance saved in your own account's Vault, and stay general if nothing is saved there, with a past-performance form for you to fill in.
 
 **Solicitation Documents — *get the docs out***
 Verified tool: `get_solicitation_documents` (SOW/PWS + attachments as signed URLs).

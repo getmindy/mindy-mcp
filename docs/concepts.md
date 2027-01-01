@@ -25,11 +25,11 @@ Everything in the catalog operates on a handful of federal-contracting primitive
 
 **2. Metered per call.** Prices are set per tool, so you can **budget a chain before you run it** — read live prices from [getmindy.ai/mcp/tools](https://getmindy.ai/mcp/tools), never a transcribed number. → [credits.md](credits.md)
 
-**3. Stateless and composable.** Tools don't remember anything between calls. You pass the output of one as the input to the next — the *chain lives in your code or your agent*, not inside Mindy. This is what makes Mindy a building block instead of an app: you assemble the workflow.
+**3. Composable.** Search and lookup calls stand alone. A few tools save to your account on purpose, such as past performance and market watches. You pass the output of one as the input to the next — the *chain lives in your code or your agent*, not inside Mindy. This is what makes Mindy a building block instead of an app: you assemble the workflow.
 
 ## The boundary — what you build vs. what stays inside Mindy
 
-The pipeline splits in two, and it's worth knowing which half you're calling. The **analysis** tools (`extract_compliance_matrix` → `scan_proposal_compliance` → `referee_proposal_compliance`) harvest requirements and check a draft. The first takes a `notice_id` or the solicitation text; the other two take those requirements plus your draft. The **drafting** tools (`draft_proposal`, `draft_proposal_section`) generate the narrative itself. Both are callable. An API key acts as your own account, so drafts can use the past performance saved in your Vault. If nothing is saved there, the draft stays general. Keep the key private.
+The pipeline splits in two, and it's worth knowing which half you're calling. The **analysis** tools (`extract_compliance_matrix` → `scan_proposal_compliance` → `referee_proposal_compliance`) harvest requirements and check a draft. The first takes a `notice_id` or the solicitation text; the other two take those requirements plus your draft. The **drafting** tools (`draft_proposal`, `draft_proposal_section`) generate the narrative itself. Both are callable. An API key or a browser sign-in acts as your own account, so drafts can use the past performance saved in your Vault. If nothing is saved there, the draft stays general and the past-performance section is a form for you to fill in. Keep the key private.
 
 ---
 

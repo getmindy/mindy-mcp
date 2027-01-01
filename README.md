@@ -18,7 +18,7 @@ Auth:      OAuth 2.1 (any MCP client) · API key (headless / your own backend)
 
 New to Mindy? Read in this order — the first two are the *why*, not just the *how*:
 
-1. **[Concepts](docs/concepts.md)** — the mental model. What Mindy is, the federal-contracting objects every tool operates on, and the three properties (grounded, metered, stateless) that shape how you build. ~5 min, and the rest of the repo makes sense after it.
+1. **[Concepts](docs/concepts.md)** — the mental model. What Mindy is, the federal-contracting objects every tool operates on, and the three properties (grounded, metered, composable) that shape how you build. ~5 min, and the rest of the repo makes sense after it.
 2. **[Building on Mindy](docs/building.md)** — how to compose the tools from any platform: the two auth paths, the lifecycle, the four composition patterns, and the integration house style.
 3. **[Tool catalog](docs/tools.md)** — an orientation map of the tool groups. The authoritative live list + prices: **[getmindy.ai/mcp/tools](https://getmindy.ai/mcp/tools)**.
 4. **[Grounding contract](docs/grounding.md)** — the `_meta.grounded` flag, and how to preserve it through your layer.

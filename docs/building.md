@@ -24,7 +24,7 @@ connect  →  grant  →  call  →  refill
   └─ OAuth (browser) or API key (HTTP)
 ```
 
-Nothing is stateful. Every call stands alone, which is what lets you compose freely.
+Search and lookup calls stand alone. A few tools save to your account on purpose, such as past performance and market watches.
 
 ## Composition patterns
 
@@ -58,7 +58,7 @@ Worked end-to-end version with prompts and grounded-miss handling: [examples/rec
 
 ## Know which half of the pipeline you're calling
 
-The proposal tools split into **analysis** (requirement harvest, DQ scan, referee) and **drafting** (narrative generation). Both are on the surface. The analysis tools work from a notice or text you pass, and the two draft checks need the list of requirements and your draft. An API key acts as your own account, so drafts can use the past performance saved in your Vault. If nothing is saved there, the draft stays general. Keep the key private. See [concepts.md](concepts.md).
+The proposal tools split into **analysis** (requirement harvest, DQ scan, referee) and **drafting** (narrative generation). Both are on the surface. The analysis tools work from a notice or text you pass, and the two draft checks need the list of requirements and your draft. An API key or a browser sign-in acts as your own account, so drafts can use the past performance saved in your Vault. If nothing is saved there, the draft stays general and the past-performance section is a form for you to fill in. Keep the key private. See [concepts.md](concepts.md).
 
 ## The house style — build additive, not terminal
 
