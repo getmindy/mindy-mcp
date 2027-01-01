@@ -41,6 +41,6 @@ See runnable examples: [Python](../examples/python/quickstart.py) · [TypeScript
 
 ## Security notes
 
-- API keys are per-account and inherit your credit balance — a leaked key spends your credits. Rotate immediately if exposed.
+- An API key acts as your own account: it spends your credits, and drafts made with it can use the past performance saved in your Vault. Keep it private, and rotate it immediately if exposed.
 - Mindy never asks you to put a key in a URL or query string. Keys go in the `Authorization` header only.
 - Report suspected key compromise to `security@getmindy.ai`.

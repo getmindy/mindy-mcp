@@ -58,7 +58,7 @@ Worked end-to-end version with prompts and grounded-miss handling: [examples/rec
 
 ## Know which half of the pipeline you're calling
 
-The proposal tools split into **analysis** (requirement harvest, DQ scan, referee) and **drafting** (narrative generation). Both are on the surface. The analysis tools work from a notice or text you pass, and the last two also need your draft. The drafting tools produce their best, evidence-woven output when they can reach a logged-in user's private past-performance Vault — which an external agent won't have, so expect grounded-but-generic drafts when you call them headless. See [concepts.md](concepts.md).
+The proposal tools split into **analysis** (requirement harvest, DQ scan, referee) and **drafting** (narrative generation). Both are on the surface. The analysis tools work from a notice or text you pass, and the two draft checks need the list of requirements and your draft. An API key acts as your own account, so drafts can use the past performance saved in your Vault. If nothing is saved there, the draft stays general. Keep the key private. See [concepts.md](concepts.md).
 
 ## The house style — build additive, not terminal
 

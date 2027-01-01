@@ -29,7 +29,7 @@ Everything in the catalog operates on a handful of federal-contracting primitive
 
 ## The boundary — what you build vs. what stays inside Mindy
 
-The pipeline splits in two, and it's worth knowing which half you're calling. The **analysis** tools (`extract_compliance_matrix` → `scan_proposal_compliance` → `referee_proposal_compliance`) harvest requirements and check a draft. The first takes a `notice_id` or the solicitation text; the other two take those requirements plus your draft. The **drafting** tools (`draft_proposal`, `draft_proposal_section`) generate the narrative itself. Both are callable; the richest results from the drafting tools come when they can reach a logged-in user's private past-performance Vault, which an external agent won't have — so plan for grounded-but-generic output when you call them without it.
+The pipeline splits in two, and it's worth knowing which half you're calling. The **analysis** tools (`extract_compliance_matrix` → `scan_proposal_compliance` → `referee_proposal_compliance`) harvest requirements and check a draft. The first takes a `notice_id` or the solicitation text; the other two take those requirements plus your draft. The **drafting** tools (`draft_proposal`, `draft_proposal_section`) generate the narrative itself. Both are callable. An API key acts as your own account, so drafts can use the past performance saved in your Vault. If nothing is saved there, the draft stays general. Keep the key private.
 
 ---
 
