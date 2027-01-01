@@ -4,7 +4,7 @@ Mindy is pay-as-you-go. Most calls that complete are charged, including most tha
 
 ## The rules
 
-- **100 credits, once per Mindy account.** They are added the first time the account connects to this server, unless it already received them at sign-up. If you don't have an account yet, the sign-in page sends you to [getmindy.ai/pricing](https://getmindy.ai/pricing) to start a 14-day trial of Pro or Team, which needs a card.
+- **100 credits, once per Mindy account.** They are added when you first sign in to this server from an AI app or create your first API key, unless the account already received them at sign-up. If you don't have an account yet, the sign-in page sends you to [getmindy.ai/pricing](https://getmindy.ai/pricing) to choose a plan.
 - **Metered per call.** Each tool has a listed price.
 
 ## Pricing — read it live, never transcribe it
