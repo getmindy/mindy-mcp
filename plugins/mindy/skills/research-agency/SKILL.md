@@ -8,7 +8,7 @@ description: Research a U.S. federal agency or buying office as a customer with 
 1. Work out the agency the user means. If a name could be several offices, ask which one.
 2. Choose the tool that answers the question:
    - Priorities and published audit findings: `get_agency_intel`
-   - Which parts of the agency buy, and the small business share: `get_agency_spending_detail`. It returns two shares. `recipient_small_business_share` is how much small businesses won, and answers "how much goes to small businesses". `small_business_share` is how much was set aside for them. Say which one you are giving. Some agencies, such as Veterans Affairs, are reported as one buyer, so there is no breakdown to show.
+   - Which parts of the agency buy, and the small business share: `get_agency_spending_detail`. `recipient_small_business_share` is how much small businesses won, and answers "how much goes to small businesses". `small_business_share` and `set_aside_share` are about contracts set aside, not about who won. Say which one you are giving. Some agencies, such as Veterans Affairs, are reported as one buyer, so there is no breakdown to show.
    - Planned purchases: `get_agency_forecasts`. Mindy does not hold every agency's forecasts, so finding none does not mean none are planned.
    - Contracts ending soon: `get_expiring_contracts`
    - Small business office: `lookup_federal_osbp`
@@ -25,7 +25,7 @@ End with one sensible next step for this buyer.
 - Report only what a Mindy tool returned. If a tool failed or was unavailable, say it could not be checked. That is different from finding nothing, and neither one means zero.
 - If a search finds nothing, say "I did not find one in Mindy" and what you searched. Never say none exists, and never say another source, such as USASpending or SAM.gov, has none.
 - A list holds only what the search matched. Say which words you searched, and never call the list complete.
-- Give a deadline with its time zone. If the tool gives only UTC (a time ending in Z or +00:00), write UTC next to it and say the local due date can be a day earlier. If it gives no time zone, say "no time zone given" and do not add one.
+- Give a deadline with its time zone. If the tool gives only UTC (a time ending in Z, +00 or +00:00), write UTC next to it and say the local due date can be a day earlier. If it gives no time zone, say "no time zone given" and do not add one.
 - Say which facts come from the tool and which are your own reading of them.
 - Copy names, dates, dollar amounts and contract numbers exactly, and keep the source links the tool gives.
 - Use plain words. Explain any contracting term the user did not use first.
