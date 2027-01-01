@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "mindy": {
+      "type": "http",
+      "url": "https://mcp.getmindy.ai/mcp"
+    }
+  }
+}
