@@ -18,7 +18,7 @@ Open, upcoming, and expiring federal work. Verified tools: `search_sam_opportuni
 Who likely holds it now, who else can do it, how strong they are. Verified tool: `get_contractor_profile`. This group also includes the incumbent-lookup for a pasted SAM notice number, and contractor award history — see the live catalog for exact names.
 
 **Market, Pricing & Positioning — *shape the bid***
-Labor rates, Rule-of-Two set-aside depth, keyword/market coverage, and the vocabulary buyers use. Tool names at the live catalog.
+Labor rates, counts of capable small businesses, keyword/market coverage, and the vocabulary buyers use. Tool names at the live catalog.
 
 **Agency & Award Intelligence — *know the buyer***
 Agency priorities and pain points, sub-agency spending, small-business goaling, and per-award detail. Tool names at the live catalog.

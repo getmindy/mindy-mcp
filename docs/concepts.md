@@ -6,7 +6,7 @@ Read this once and the whole catalog makes sense. The goal here isn't the API â€
 
 A **metered intelligence layer over federal-contracting data.** Not a database you query with SQL. Not a chatbot. A set of composable, grounded tools: you bring an agent (or plain HTTP), Mindy brings the data *and* the domain logic on top of it.
 
-Mindy returns records and, in some tools, its own reading of them, such as a likely incumbent, whether the Rule of Two looks met, a labor-rate range, or a bid or no-bid score based on your answers. Check those against the record before you rely on them.
+Mindy returns records and, in some tools, a reading of them, such as a labor-rate range or a score based on your answers. Check that reading against the record. It is not proof of who holds the contract now, not a ruling that the Rule of Two is met, and not the price you should charge.
 
 ## The objects you'll work with
 

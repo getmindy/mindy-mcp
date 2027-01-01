@@ -28,7 +28,7 @@ New to Mindy? Read in this order — the first two are the *why*, not just the *
 Developers buy infrastructure. Here's the infrastructure:
 
 - **Live federal & proprietary sources, one interface.** SAM.gov, USASpending, GSA CALC, SEC EDGAR, Grants.gov, a federal contacts directory, a contractor award database — merged, deduped, and DoDAAC-anchored so a sub-agency returns *its* opportunities, not the whole-department firehose.
-- **Records, and a reading of them.** Mindy returns records and, in some tools, its own reading of them, such as a likely incumbent, whether the Rule of Two looks met, a labor-rate range, or a bid or no-bid score based on your answers. Check those against the record before you rely on them.
+- **Records, and a reading of them.** Mindy returns records and, in some tools, a reading of them, such as a labor-rate range or a score based on your answers. Check that reading against the record. It is not proof of who holds the contract now, not a ruling that the Rule of Two is met, and not the price you should charge.
 - **A machine-readable flag.** Tool responses can carry `_meta.grounded`, which your code can read. → [docs/grounding.md](docs/grounding.md)
 - **Curated contact rosters.** SBLO contacts at primes and the OSBP directory by command. Names and mailboxes change, and the OSBP tool marks which ones were seen on an official page, and when. Confirm a contact before you rely on it.
 - **Metered per call.** What is charged and what isn't is on the credits page. → [docs/credits.md](docs/credits.md)
