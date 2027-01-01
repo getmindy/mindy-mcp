@@ -57,11 +57,12 @@ else:
     problems.append("assets/logo.png is missing")
 
 texts = [p for p in PLUGIN.rglob("*") if p.is_file() and p.suffix in (".json", ".md")]
+texts += [ROOT / "docs/clients" / name for name in ("antigravity.md", "grok-build.md")]
 for path in texts:
     text = path.read_text(encoding="utf-8")
     for label, pattern in BANNED.items():
         for match in re.finditer(pattern, text, re.I):
-            problems.append(f"{path.relative_to(PLUGIN)}: {label}: {match.group(0)!r}")
+            problems.append(f"{path.relative_to(PLUGIN) if PLUGIN in path.parents else path.relative_to(ROOT)}: {label}: {match.group(0)!r}")
 
 if problems:
     print("\n".join(f"FAIL {p}" for p in problems))
