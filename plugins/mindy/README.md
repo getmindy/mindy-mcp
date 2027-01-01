@@ -19,7 +19,7 @@ The plugin connects to Mindy's server and adds five guided jobs:
 | Job | What it does |
 |---|---|
 | `find-contracts` | Looks for open notices, contracts ending soon, and planned purchases |
-| `review-solicitation` | Reads a notice and its attachments: what it asks for, what is due, and who likely holds the work now |
+| `review-solicitation` | Reads a notice and its attachments: what it asks for, what is due, and who may hold the work now |
 | `research-agency` | Shows an agency's priorities, which parts of it spend on contracts, what it plans to buy, and who to contact |
 | `research-contractor` | Shows a company's federal awards, customers and registration |
 | `bid-or-no-bid` | Works through a bid decision with you, one check at a time |
@@ -47,7 +47,7 @@ Privacy policy: [getmindy.ai/privacy](https://getmindy.ai/privacy). Terms: [getm
 
 ## Check before you rely on it
 
-Federal records have gaps and errors, and an AI assistant can misread them. "Who holds this now" is a likely match, not a confirmed one. Check deadlines, requirements and contacts against the official notice on SAM.gov before you bid.
+Federal records have gaps and errors, and an AI assistant can misread them. "Who holds this now" is a possible match and is sometimes the wrong company. Confirm it with the contracting office. Check deadlines, requirements and contacts against the official notice on SAM.gov before you bid.
 
 ## Help
 

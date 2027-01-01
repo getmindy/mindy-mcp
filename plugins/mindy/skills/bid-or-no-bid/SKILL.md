@@ -10,13 +10,13 @@ description: Decide whether to bid on a U.S. federal solicitation with Mindy. Us
 3. Go through the must-pass checks first. Answer the ones the notice settles. Ask the user about the ones only they know, such as licenses, bonding and past work, in one short message. Never assume a yes. The tool does not flag a check left unanswered, so list any that are still open and do not give a score until they are settled.
 4. If a must-pass check fails, that is a no-bid. Say which one and stop, unless the user wants to look at teaming with another company.
 5. If they all pass, gather only the facts that would change the decision:
-   - Likely current holder: `get_solicitation_incumbent`
+   - Possible current holder: `get_solicitation_incumbent`. A "high" confidence match can still be the wrong contract. Compare the award's place, work, buying office and end date with the notice. If any conflicts, treat the holder as unknown and do not let that company affect the decision
    - How many small businesses can do the work: `assess_market_depth`, with the industry code (`naics`) from the lookup result. If the lookup gave no code, skip this. Without a code the tool returns 0, which is not a real count. Use `capable_depth`, not `market_depth`: the second one also counts firms with no proven work. Say "of the companies Mindy checked", because it can be a sample.
    - Requirements: `extract_compliance_matrix`
 6. Agree the factor ratings with the user, then call `evaluate_bid_decision` again with the answers and ratings. Leave out any factor nobody can rate.
 7. Give the recommendation, the score and how many of the ten factors it is based on, the two or three facts behind it, and what is still unknown. An unknown stays unknown. Do not score it as if it were good or bad news.
 
-`build_pursuit_dossier` puts the notice, likely current holder, market, labor rates and contacts in one report. It does not include a requirements list, and it is one of Mindy's most expensive tools. Call `get_balance`, tell the user what they have, and run it only if they say yes.
+`build_pursuit_dossier` puts the notice, possible current holder (check it the same way), market, labor rates and contacts in one report. It does not include a requirements list, and it is one of Mindy's most expensive tools. Call `get_balance`, tell the user what they have, and run it only if they say yes.
 
 The decision is the user's. A score is a way to think it through, not a prediction that they will win.
 
