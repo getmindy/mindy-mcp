@@ -5,7 +5,7 @@ Mindy is pay-as-you-go. Most calls that complete are charged, including most tha
 ## The rules
 
 - **100 free credits** on first connect — a one-time welcome grant.
-- **Metered per call.** Each tool has its own price.
+- **Metered per call.** Each tool has a listed price.
 
 ## Pricing — read it live, never transcribe it
 

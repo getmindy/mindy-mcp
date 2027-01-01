@@ -12,11 +12,11 @@ The distinction that matters: a raw data API gives you rows. Mindy gives you a *
 
 Everything in the catalog operates on a handful of federal-contracting primitives. Learn these and tool selection becomes obvious.
 
-- **Opportunity / `notice_id`** — an open solicitation. The `notice_id` is the **join key** across many tools: pass it to `get_solicitation_documents`, `extract_compliance_matrix`, `find_predecessor_award`. If you have a notice_id, most of the pipeline opens up.
+- **Opportunity / `notice_id`** — an open solicitation. The `notice_id` is the **join key** across many tools: pass it to `get_solicitation_documents`, `extract_compliance_matrix`, `get_solicitation_incumbent`. `find_predecessor_award` is different: it takes the opportunity's title, not a `notice_id`. If you have a notice_id, most of the pipeline opens up.
 - **Contractor / recipient** — a firm that wins federal work, keyed by name or UEI. Feeds `get_contractor_profile`, `get_contractor_award_history`.
 - **Agency / buying office** — the buyer. **DoDAAC-anchored**, so a sub-agency (a USACE district, DARPA) resolves to *its* activity, not the whole department's firehose. This is why `search_agency_opps_by_office` returns something usable instead of 295 results.
 - **Award / PIID** — one specific contract. `get_award_detail` is the microscope.
-- **NAICS / PSC** — the market codes. **Important quirk:** NAICS is *not* a clean partition of the market. A single "obvious" code is often only ~28% of the real spend (that's what `get_keyword_coverage` exists to reveal), and it's *not* a fast lookup key — which is why `find_capable_contractors` is one of the priciest tools: it scans, it doesn't index.
+- **NAICS / PSC** — the market codes. **Important quirk:** NAICS is *not* a clean partition of the market. A single "obvious" code is often only ~28% of the real spend (that's what `get_keyword_coverage` exists to reveal).
 - **Set-aside** — SB / 8(a) / SDVOSB / WOSB / HUBZone. The eligibility lens on almost everything.
 
 ## Three properties that shape how you build
@@ -29,7 +29,7 @@ Everything in the catalog operates on a handful of federal-contracting primitive
 
 ## The boundary — what you build vs. what stays inside Mindy
 
-The pipeline splits in two, and it's worth knowing which half you're calling. The **analysis** tools (`extract_compliance_matrix` → `scan_proposal_compliance` → `referee_proposal_compliance`) harvest requirements and check a draft — they run purely on inputs you pass. The **drafting** tools (`draft_proposal`, `draft_proposal_section`) generate the narrative itself. Both are callable; the richest results from the drafting tools come when they can reach a logged-in user's private past-performance Vault, which an external agent won't have — so plan for grounded-but-generic output when you call them without it.
+The pipeline splits in two, and it's worth knowing which half you're calling. The **analysis** tools (`extract_compliance_matrix` → `scan_proposal_compliance` → `referee_proposal_compliance`) harvest requirements and check a draft. The first takes a `notice_id` or the solicitation text; the other two take those requirements plus your draft. The **drafting** tools (`draft_proposal`, `draft_proposal_section`) generate the narrative itself. Both are callable; the richest results from the drafting tools come when they can reach a logged-in user's private past-performance Vault, which an external agent won't have — so plan for grounded-but-generic output when you call them without it.
 
 ---
 

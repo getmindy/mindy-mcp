@@ -4,7 +4,7 @@ The first thing to know before you build on Mindy: **read the `_meta.grounded` f
 
 ## `_meta.grounded`
 
-Some tools send a machine-readable flag. Others don't, and `get_solicitation_incumbent` uses `grounded_notice` and `grounded_incumbent` instead:
+Some tools send a machine-readable flag. Others don't, and `get_solicitation_incumbent` uses `_meta.grounded_notice` and `_meta.grounded_incumbent` instead:
 
 ```json
 {

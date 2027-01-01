@@ -18,7 +18,7 @@ The takeaway: **"any platform" is already true for interactive use** across ever
 ```
 connect  →  grant  →  call  →  refill
   │          │         │         │
-  │          │         │         └─ Plus / Scale plans
+  │          │         │         └─ credit plans
   │          │         └─ metered per call; see credits.md
   │          └─ 100 free credits, once, on first connect
   └─ OAuth (browser) or API key (HTTP)
@@ -32,22 +32,25 @@ The catalog is primitives; the value is in the chains. Four shapes cover most of
 
 **Fan-out, then decide** — discovery into per-item analysis.
 ```
-search_sam_opportunities  →  (for each notice_id)  find_predecessor_award  →  evaluate_bid_decision
+search_sam_opportunities  →  (for each notice_id)  get_solicitation_incumbent  →  evaluate_bid_decision
 ```
+`evaluate_bid_decision` takes your gate answers and factor ratings, not a `notice_id`. Call it with no arguments to get the gates and factors.
 
 **Enrich a known entity** — start with a name, end with a dossier.
 ```
 lookup_sam_entity  →  get_contractor_award_history
 ```
+Pass the UEI from the first call to the second.
 
-**Document pipeline** — a notice into a de-risked proposal skeleton.
+**Document pipeline** — a notice into a checked draft.
 ```
-notice_id  →  extract_compliance_matrix  →  scan_proposal_compliance  →  referee_proposal_compliance
+notice_id  →  extract_compliance_matrix  →  (your draft)  →  scan_proposal_compliance  →  referee_proposal_compliance
 ```
+The last two need both the `requirements` from the first call and the text of your draft.
 
-**Guard the expensive tools** — the heaviest scans and the composite reports sit at the top price tiers, so gate them behind a cheaper check.
+**Guard the expensive tools** — the composite reports sit at the top price tiers, so check first whether you need them.
 ```
-cheap filter (assess_market_depth)  →  only if worth it  →  find_capable_contractors (a top-tier scan)
+first filter (assess_market_depth)  →  only if worth it  →  generate_market_report (a composite report)
 ```
 Read live prices from [getmindy.ai/mcp/tools](https://getmindy.ai/mcp/tools) before wiring an automated flow — don't assume a number.
 
@@ -55,13 +58,13 @@ Worked end-to-end version with prompts and grounded-miss handling: [examples/rec
 
 ## Know which half of the pipeline you're calling
 
-The proposal tools split into **analysis** (requirement harvest, DQ scan, referee) and **drafting** (narrative generation). Both are on the surface. The analysis tools run cleanly on inputs you pass. The drafting tools produce their best, evidence-woven output when they can reach a logged-in user's private past-performance Vault — which an external agent won't have, so expect grounded-but-generic drafts when you call them headless. See [concepts.md](concepts.md).
+The proposal tools split into **analysis** (requirement harvest, DQ scan, referee) and **drafting** (narrative generation). Both are on the surface. The analysis tools work from a notice or text you pass, and the last two also need your draft. The drafting tools produce their best, evidence-woven output when they can reach a logged-in user's private past-performance Vault — which an external agent won't have, so expect grounded-but-generic drafts when you call them headless. See [concepts.md](concepts.md).
 
 ## The house style — build additive, not terminal
 
 This is the one design choice we ask you to copy. When your product surfaces a Mindy answer to an end user, return the answer **and** a link back to the opportunity on Mindy:
 
-> Bid recommendation: **Pursue** (7/10). Likely incumbent: Acme Corp (72%).
+> Bid recommendation: **Pursue** (74/100). Likely incumbent: Acme Corp (medium confidence).
 > → Open it on the map: `https://getmindy.ai/opportunity-map?opp=<notice_id>`
 
 That link takes the raw `notice_id` the tools return as the `opp=` param — no slug construction. A pure in-place answer ends the user's journey in your window. An answer-plus-doorway keeps them connected to the live market — which is better for the contractor (they see the whole picture, not one reply) and better for you (a live source beats a frozen answer). Additive integrations compound; terminal ones don't.
@@ -77,6 +80,7 @@ Two causes account for most first-connect failures:
 
 A tool can return `_meta.grounded: false`. It can mean nothing was found, a lookup timed out, or a result is not corroborated. Show that to your user:
 
+- `find_predecessor_award` takes the opportunity's `title`, plus NAICS and agency if you have them. It needs the title to search, and it does not take a `notice_id`. With a `notice_id`, use `get_solicitation_incumbent`.
 - `find_predecessor_award` grounded:false → no confirmed incumbent. That does not prove there isn't one: the search may have failed.
 
 Never let a downstream model paper over a miss with a plausible sentence. → [grounding.md](grounding.md)
