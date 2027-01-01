@@ -41,7 +41,7 @@ That routes to `search_sam_opportunities` and returns live, currently-open solic
 
 Try a chain next:
 
-> "For notice ABC123 — who's the likely incumbent, and is this a supportable small-business set-aside?"
+> "For notice ABC123 — who likely did the prior work, and how many capable small businesses are in this field?"
 
 That's `get_solicitation_incumbent` + `assess_market_depth` — the start of a real bid/no-bid workup. See [examples/recipes/bid-decision.md](../examples/recipes/bid-decision.md) for the full pattern.
 

@@ -9,13 +9,13 @@ A worked example of composing Mindy tools into a real bid/no-bid workup — the 
 Given a SAM notice number:
 
 1. **`get_solicitation_incumbent`** — who likely holds this now? Pass the notice ID or solicitation number. Returns a likely prior award + a confidence read. If you only have the opportunity's title, use **`find_predecessor_award`** and pass `title`; it does not take a notice ID.
-2. **`assess_market_depth`** — is this a supportable small-business set-aside? Pass the NAICS code from step 1's `notice`, not the notice ID. Returns a Rule-of-Two count of capable firms.
+2. **`assess_market_depth`** — how many capable small businesses are in this field? Pass the NAICS code from step 1's `notice`, not the notice ID. Returns a Rule-of-Two count of capable firms.
 3. **`get_agency_intel`** — what does this buyer actually care about? Pass the agency name from step 1's `notice`. Returns pain points + priorities + live obligations.
 4. **`evaluate_bid_decision`** — call it with no arguments to get the gates and factors, then again with your gate answers and ratings for a go/no-go.
 
 ## Prompt (interactive client)
 
-> "For SAM notice ABC123: find the likely incumbent, check whether a small-business set-aside is supportable, pull the agency's priorities, and give me a bid/no-bid with reasoning."
+> "For SAM notice ABC123: find who likely did the prior work, count the capable small businesses in this field, pull the agency's priorities, and give me a bid/no-bid with reasoning."
 
 A capable agent calls the tools in order and synthesizes the result.
 
