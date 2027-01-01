@@ -1,0 +1,29 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "mindy",
+  "version": "1.0.0",
+  "description": "Research U.S. federal contracts with Mindy: find work, read a solicitation, study a buyer or a competitor, and decide whether to bid. Needs a Mindy account; most lookups use Mindy credits.",
+  "author": {
+    "name": "GovCon Giants",
+    "url": "https://getmindy.ai"
+  },
+  "homepage": "https://getmindy.ai/mcp",
+  "repository": "https://github.com/getmindy/mindy-mcp",
+  "license": "MIT",
+  "displayName": "Mindy by GovCon Giants",
+  "keywords": [
+    "mindy",
+    "getmindy",
+    "govcon giants",
+    "mindy govcon",
+    "government contracts",
+    "sam.gov",
+    "federal procurement"
+  ],
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "Find open federal cybersecurity opportunities at the VA",
+    "Which IT support contracts at the Air Force expire in the next 12 months, and who likely holds them now?",
+    "Who has won janitorial contracts from GSA in Texas?"
+  ]
+}

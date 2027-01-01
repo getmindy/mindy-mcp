@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "mindy": {
+      "serverUrl": "https://mcp.getmindy.ai/mcp"
+    }
+  }
+}
