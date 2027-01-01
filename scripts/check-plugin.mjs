@@ -36,7 +36,8 @@ const BANNED = [/never makes? (things|anything) up/i, /grounded every time/i, /h
 const FIELDS = new Set(['small_business_share', 'recipient_small_business_share', 'capable_depth', 'market_depth']);
 const files = ['README.md', '.claude-plugin/plugin.json'];
 let named = 0;
-for (const dir of readdirSync(new URL('skills/', ROOT))) {
+const skillDirs = readdirSync(new URL('skills/', ROOT), { withFileTypes: true }).filter((d) => d.isDirectory());
+for (const { name: dir } of skillDirs) {
   const path = `skills/${dir}/SKILL.md`;
   files.push(path);
   const text = read(path);
