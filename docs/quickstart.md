@@ -27,7 +27,7 @@ Per-client instructions (where the config file lives, how to enable it):
 
 ## 2. Sign in
 
-The first time your client calls a Mindy tool, it opens a browser to `getmindy.ai/mcp`. Sign in once. **100 free credits** land on that first connect — roughly one full evaluation.
+The first time your client calls a Mindy tool, it opens a browser to the Mindy sign-in page (`getmindy.ai/oauth/authorize`). Sign in once. **100 free credits** land on that first connect — roughly one full evaluation.
 
 No key to copy, no secret to store. (For headless/CI where there's no browser, use an [API key](authentication.md) instead.)
 
@@ -37,13 +37,13 @@ Ask your agent something a contractor would ask. For example:
 
 > "Search SAM for open IT staffing opportunities set aside for small business."
 
-That routes to `search_sam_opportunities` and returns live, currently-open solicitations. One credit, debited only because it succeeded.
+That routes to `search_sam_opportunities` and returns live, currently-open solicitations. Its price is on the [live tool list](https://getmindy.ai/mcp/tools).
 
 Try a chain next:
 
 > "For notice ABC123 — who's the likely incumbent, and is this a supportable small-business set-aside?"
 
-That's `find_predecessor_award` + `assess_market_depth` — the start of a real bid/no-bid workup. See [examples/recipes/bid-decision.md](../examples/recipes/bid-decision.md) for the full pattern.
+That's `get_solicitation_incumbent` + `assess_market_depth` — the start of a real bid/no-bid workup. See [examples/recipes/bid-decision.md](../examples/recipes/bid-decision.md) for the full pattern.
 
 ## 4. Check what you spent
 

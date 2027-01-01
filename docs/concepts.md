@@ -12,24 +12,24 @@ The distinction that matters: a raw data API gives you rows. Mindy gives you a *
 
 Everything in the catalog operates on a handful of federal-contracting primitives. Learn these and tool selection becomes obvious.
 
-- **Opportunity / `notice_id`** — an open solicitation. The `notice_id` is the **join key** across many tools: pass it to `get_solicitation_documents`, `extract_compliance_matrix`, `find_predecessor_award`, `extract_statement_of_work`. If you have a notice_id, most of the pipeline opens up.
-- **Contractor / recipient** — a firm that wins federal work, keyed by name or UEI. Feeds `get_contractor_profile`, `get_contractor_award_history`, `get_incumbent_financials`.
+- **Opportunity / `notice_id`** — an open solicitation. The `notice_id` is the **join key** across many tools: pass it to `get_solicitation_documents`, `extract_compliance_matrix`, `get_solicitation_incumbent`. `find_predecessor_award` is different: it takes the opportunity's title, not a `notice_id`. If you have a notice_id, most of the pipeline opens up.
+- **Contractor / recipient** — a firm that wins federal work, keyed by name or UEI. `get_contractor_profile` takes the company name only; `get_contractor_award_history` takes a name or a UEI.
 - **Agency / buying office** — the buyer. **DoDAAC-anchored**, so a sub-agency (a USACE district, DARPA) resolves to *its* activity, not the whole department's firehose. This is why `search_agency_opps_by_office` returns something usable instead of 295 results.
 - **Award / PIID** — one specific contract. `get_award_detail` is the microscope.
-- **NAICS / PSC** — the market codes. **Important quirk:** NAICS is *not* a clean partition of the market. A single "obvious" code is often only ~28% of the real spend (that's what `get_keyword_coverage` exists to reveal), and it's *not* a fast lookup key — which is why `find_capable_contractors` is one of the priciest tools: it scans, it doesn't index.
+- **NAICS / PSC** — the market codes. **Important quirk:** NAICS is *not* a clean partition of the market. A single "obvious" code is often only ~28% of the real spend (that's what `get_keyword_coverage` exists to reveal).
 - **Set-aside** — SB / 8(a) / SDVOSB / WOSB / HUBZone. The eligibility lens on almost everything.
 
 ## Three properties that shape how you build
 
-**1. Grounded, never fabricated.** Every response carries `_meta.grounded`. `false` means *nothing was found* — not a guess, not an error. Treat it as a clean branch in your code, and if an LLM sits downstream, instruct it to say "no match" rather than invent one. The honesty is the asset; don't let your layer erode it. → [grounding.md](grounding.md)
+**1. Grounded flag.** Responses can carry `_meta.grounded`. `false` means the result is not confirmed. It can mean nothing was found, a lookup timed out, or a result is not corroborated. Treat it as its own branch in your code, and if an LLM sits downstream, instruct it to say so. → [grounding.md](grounding.md)
 
-**2. Metered and atomic.** You pay per *successful* call; a failed call costs 0. Because cost is per-tool and deterministic, you can **budget a chain before you run it** — read live prices from [getmindy.ai/mcp/tools](https://getmindy.ai/mcp/tools), never a transcribed number. → [credits.md](credits.md)
+**2. Metered per call.** Prices are set per tool, so you can **budget a chain before you run it** — read live prices from [getmindy.ai/mcp/tools](https://getmindy.ai/mcp/tools), never a transcribed number. → [credits.md](credits.md)
 
-**3. Stateless and composable.** Tools don't remember anything between calls. You pass the output of one as the input to the next — the *chain lives in your code or your agent*, not inside Mindy. This is what makes Mindy a building block instead of an app: you assemble the workflow.
+**3. Composable.** Search and lookup calls stand alone. A few tools save to your account on purpose, such as past performance and market watches. You pass the output of one as the input to the next — the *chain lives in your code or your agent*, not inside Mindy. This is what makes Mindy a building block instead of an app: you assemble the workflow.
 
 ## The boundary — what you build vs. what stays inside Mindy
 
-The pipeline splits in two, and it's worth knowing which half you're calling. The **analysis** tools (`extract_compliance_matrix` → `build_proposal_structure` → `scan_proposal_compliance` → `referee_proposal_compliance`) harvest requirements, shape an outline, and de-risk a draft — they run purely on inputs you pass. The **drafting** tools (`draft_proposal`, `one_click_proposal`, and friends) generate the narrative itself and are also on the surface. Both are callable; the richest results from the drafting tools come when they can reach a logged-in user's private past-performance Vault, which an external agent won't have — so plan for grounded-but-generic output when you call them without it.
+The pipeline splits in two, and it's worth knowing which half you're calling. The **analysis** tools (`extract_compliance_matrix` → `scan_proposal_compliance` → `referee_proposal_compliance`) harvest requirements and check a draft. The first takes a `notice_id` or the solicitation text; the other two take those requirements plus your draft. The **drafting** tools (`draft_proposal`, `draft_proposal_section`) generate the narrative itself. Both are callable. An API key or a browser sign-in acts as your own account, so drafts can use the past performance saved in your Vault. If nothing is saved there, the draft stays general and the past-performance section is a form for you to fill in. Keep the key private.
 
 ---
 

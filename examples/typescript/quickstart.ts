@@ -36,7 +36,6 @@ async function main() {
     arguments: { keyword: "IT staffing", set_aside: "SBA" },
   });
 
-  // Honor the grounding contract: check _meta.grounded before surfacing.
   console.log("\nResult:", result.content);
 
   await client.close();
