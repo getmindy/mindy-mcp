@@ -1,9 +1,9 @@
 # Tool Catalog
 
 > **The authoritative catalog is live, not this file.**
-> **[getmindy.ai/mcp/tools](https://getmindy.ai/mcp/tools)** is generated from the live tool list. For programmatic use, read **`/api/mcp/catalog`** (public, no auth, edge-cached ~1h) — it returns the current tool count and every price, so you never have to trust a number typed into a doc.
+> **[getmindy.ai/mcp/tools](https://getmindy.ai/mcp/tools)** is generated from the live tool list. For programmatic use, read **`/api/mcp/catalog`** (public, no auth, edge-cached ~1h) — it returns the current tools with their prices, so you never have to trust a number typed into a doc.
 >
-> The overview below is an **orientation map of the shape** — what kinds of tools exist and how they group. Example tool names are included **only where verified against the live catalog**; everywhere else, the sentence points you at the live list rather than risk a plausible-but-wrong name. It carries **no per-tool prices** — those move, so read them live.
+> The overview below is an **orientation map of the shape** — what kinds of tools exist and how they group. Example tool names are included **only where verified against the live catalog**; everywhere else, the sentence points you at the live list rather than risk a plausible-but-wrong name. Apart from the free `get_balance`, it carries **no per-tool prices** — those move, so read them live.
 
 Tool responses can carry a `_meta.grounded` flag. See [grounding.md](grounding.md).
 
@@ -27,7 +27,7 @@ Agency priorities and pain points, sub-agency spending, small-business goaling, 
 Named POCs at a buying office, industry days and matchmaking, and the recurring event calendar. Tool names at the live catalog.
 
 **Proposal Pipeline — *decide → build → de-risk***
-Splits in two. **Analysis** (verified: `extract_compliance_matrix`; plus bid decision, DQ scan, referee) runs on inputs you pass. **Drafting** (verified: `draft_proposal`, plus a section drafter) generates the narrative — best results need a logged-in user's private Vault, so expect grounded-but-generic output headless.
+Splits in two. **Analysis** (verified: `extract_compliance_matrix`; plus bid decision, DQ scan, referee) works from the notice, text or ratings you pass. **Drafting** (verified: `draft_proposal`, plus a section drafter) generates the narrative — drafts can use the past performance saved in your own account's Vault, and stay general if nothing is saved there, with a past-performance form for you to fill in.
 
 **Solicitation Documents — *get the docs out***
 Verified tool: `get_solicitation_documents` (SOW/PWS + attachments as signed URLs).
@@ -36,7 +36,7 @@ Verified tool: `get_solicitation_documents` (SOW/PWS + attachments as signed URL
 Composite tools that chain several primitives in one call — these sit at the top price tiers, so budget for them. Tool names and prices at the live catalog.
 
 **Curated Rosters**
-Hand-verified contact rosters are access-gated to protect them from bulk extraction. Exact names at the live catalog.
+Small-business contacts at primes (`get_sblo_contact`) and at agencies (`lookup_federal_osbp`). Confirm a contact before you rely on it.
 
 **Account**
 `get_balance` — your live balance. It costs 0 credits.

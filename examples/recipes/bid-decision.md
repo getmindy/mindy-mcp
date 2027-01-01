@@ -8,10 +8,10 @@ A worked example of composing Mindy tools into a real bid/no-bid workup — the 
 
 Given a SAM notice number:
 
-1. **`get_solicitation_incumbent`** / **`find_predecessor_award`** — who likely holds this now? Returns the largest recent matching award + a confidence read.
-2. **`assess_market_depth`** — is this a supportable small-business set-aside? Rule-of-Two count of capable firms.
-3. **`get_agency_intel`** — what does this buyer actually care about? Pain points + priorities + live obligations.
-4. **`evaluate_bid_decision`** — run it through the eliminator gates + scorecard for a go/no-go.
+1. **`get_solicitation_incumbent`** — who likely holds this now? Pass the notice ID or solicitation number. Returns a likely prior award + a confidence read. If you only have the opportunity's title, use **`find_predecessor_award`** and pass `title`; it does not take a notice ID.
+2. **`assess_market_depth`** — is this a supportable small-business set-aside? Pass the NAICS code from step 1's `notice`, not the notice ID. Returns a Rule-of-Two count of capable firms.
+3. **`get_agency_intel`** — what does this buyer actually care about? Pass the agency name from step 1's `notice`. Returns pain points + priorities + live obligations.
+4. **`evaluate_bid_decision`** — call it with no arguments to get the gates and factors, then again with your gate answers and ratings for a go/no-go.
 
 ## Prompt (interactive client)
 
@@ -19,16 +19,16 @@ Given a SAM notice number:
 
 A capable agent calls the tools in order and synthesizes the result.
 
-## Handling the honest misses
+## When there is no confirmed answer
 
-- If the incumbent lookup returns `grounded: false`, there's no clear incumbent — that's a *signal* (greenfield or genuinely new), not a failure.
+- If `get_solicitation_incumbent` returns `_meta.grounded_incumbent: false`, or `find_predecessor_award` returns `_meta.grounded: false`, there is no confirmed incumbent. That does not prove there isn't one: the search may have failed.
 - If `assess_market_depth` finds too few capable firms, the set-aside may not hold — surface that, don't smooth it over.
 
 ## Integration best practice — stay a doorway, not a wall
 
 When you show this result to an end user, return the verdict **and a link back to the opportunity on Mindy**:
 
-> Bid recommendation: **Pursue** (score 7/10). Likely incumbent: Acme Corp (72% confidence).
+> Bid recommendation: **Pursue** (score 74/100). Likely incumbent: Acme Corp (high confidence).
 > → See it on the opportunity map: https://getmindy.ai/opportunity-map?opp=ABC123
 
 The link takes the **raw `notice_id` the tools already return** as the `opp=` query param — no slug to construct. The answer is the value; the link keeps the user connected to the live market instead of dead-ending in your chat window. Additive integrations retain users. Terminal ones spend them.
